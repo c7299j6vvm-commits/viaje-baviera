@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Baviera 2026">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1f5b44">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Navidad en Baviera 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: guía de bolsillo para el móvil. Fondo nieve frío, verde abeto como acento, rojo vino caliente para lo navideño,
+   oro para "ahora". Display Fraunces con mesura, cuerpo Atkinson Hyperlegible. Layout: cabecera con estado del viaje,
+   pestañas fijas por día y una línea de tiempo con franjas de color por tipo de parada. */
+:root{
+  --bg:#f3f5f3; --surface:#ffffff; --surface-2:#e9eeea; --ink:#17231d; --muted:#5a6a62; --line:#d5ddd8;
+  --accent:#1f5b44; --accent-ink:#ffffff; --xmas:#a12a3b; --gold:#b9821a; --gold-soft:#fbf1dc;
+  --k-shop:#b0731c; --k-cafe:#7b5233; --k-eat:#47657c; --k-hist:#4d4d4d; --k-see:#1f5b44; --k-mov:#9aa6a0;
+  --f-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --f-body:"Atkinson Hyperlegible", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r:12px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1612; --surface:#16211c; --surface-2:#1e2b25; --ink:#e7eee9; --muted:#9aaba2; --line:#2b3a33;
+    --accent:#5cb38f; --accent-ink:#0b1410; --xmas:#e5707f; --gold:#e3b04b; --gold-soft:#2c2412;
+    --k-shop:#d9a24a; --k-cafe:#c69468; --k-eat:#86a8c2; --k-hist:#a9a9a9; --k-see:#5cb38f; --k-mov:#5d6b64;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1612; --surface:#16211c; --surface-2:#1e2b25; --ink:#e7eee9; --muted:#9aaba2; --line:#2b3a33;
+  --accent:#5cb38f; --accent-ink:#0b1410; --xmas:#e5707f; --gold:#e3b04b; --gold-soft:#2c2412;
+  --k-shop:#d9a24a; --k-cafe:#c69468; --k-eat:#86a8c2; --k-hist:#a9a9a9; --k-see:#5cb38f; --k-mov:#5d6b64;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+b{font-weight:700}
+h1,h2,h3{font-family:var(--f-display);font-weight:650;text-wrap:balance;margin:0;line-height:1.15}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* header */
+header.top{padding:20px 0 12px}
+.top .eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.top h1{font-size:30px;margin-top:2px}
+.status{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:14px;background:var(--surface-2);color:var(--ink);font-variant-numeric:tabular-nums}
+.pill.gold{background:var(--gold-soft);color:var(--ink);border:1px solid var(--gold)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:760px;margin:0 auto;scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;padding:7px 12px;border-radius:10px;cursor:pointer;text-decoration:none;display:flex;flex-direction:column;align-items:center;line-height:1.2;min-width:58px}
+.tab small{font-size:11px;color:var(--muted)}
+.tab[aria-current="page"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tab[aria-current="page"] small{color:var(--accent-ink);opacity:.85}
+.tab.today{box-shadow:inset 0 -3px 0 var(--gold)}
+.searchbar{max-width:760px;margin:0 auto;padding:0 16px 10px}
+.searchbar input{width:100%;font:inherit;font-size:16px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+
+main{padding:16px 0 60px}
+.dayhead{display:grid;gap:4px;margin-bottom:12px}
+.dayhead .meta{font-size:14px;color:var(--muted)}
+.dayhead h2{font-size:26px}
+.intro{margin:6px 0 0;max-width:65ch}
+
+.nowcard{background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r);padding:12px 14px;margin:14px 0;display:grid;gap:6px}
+.nowcard .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.nowcard .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.nowcard .big{font-weight:700}
+
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.chip{font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stop{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:grid;grid-template-columns:6px 1fr;overflow:hidden}
+.stop .stripe{background:var(--kc,var(--k-see))}
+.stop.k-xmas{--kc:var(--xmas)} .stop.k-shop{--kc:var(--k-shop)} .stop.k-cafe{--kc:var(--k-cafe)}
+.stop.k-eat{--kc:var(--k-eat)} .stop.k-hist{--kc:var(--k-hist)} .stop.k-see{--kc:var(--k-see)} .stop.k-mov{--kc:var(--k-mov)}
+.stop.k-mov{background:transparent;border-style:dashed}
+.stop .inner{padding:10px 12px;min-width:0}
+.head{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:start}
+.time{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;padding-top:2px}
+.ttl{font:inherit;text-align:left;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;min-width:0}
+.ttl .q{font-weight:400;display:block}
+.ttl .q b{font-weight:700}
+.ttl .prev{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:14px;margin-top:2px}
+.stop.open .ttl .prev{display:none}
+.tag{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--kc);font-weight:700;margin-top:4px}
+.done{width:26px;height:26px;margin:0;accent-color:var(--accent);cursor:pointer}
+.body{display:none;padding:8px 0 2px 60px;font-size:15px}
+.stop.open .body{display:grid;gap:8px}
+.body .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.addr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;padding:7px 12px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.addr .txt{font-size:14px;color:var(--muted);flex-basis:100%}
+.stop.isdone .q, .stop.isdone .time{opacity:.5;text-decoration:line-through}
+.stop.past{opacity:.6}
+.stop.now{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.stop.next{border-color:var(--gold)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--gold);color:#1b1404;margin-left:6px;vertical-align:2px}
+.notes{margin-top:16px;display:grid;gap:8px}
+.note{background:var(--surface-2);border-radius:var(--r);padding:10px 12px;font-size:15px}
+
+/* cards */
+.sect{margin-top:22px}
+.sect h2{font-size:22px;margin-bottom:8px}
+.sect > p{max-width:65ch;margin:6px 0}
+.cards{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:6px;align-content:start}
+.card h3{font-family:var(--f-body);font-size:17px;font-weight:700}
+.card .sub{font-size:13px;color:var(--muted)}
+.card .kv{font-size:14px}
+.card .kv span{color:var(--muted)}
+ul.keys{margin:0;padding-left:20px;display:grid;gap:8px;max-width:65ch}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.checks label{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer}
+.checks input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--accent)}
+.res{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.res a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.res small{color:var(--muted)}
+.empty{color:var(--muted)}
+footer{color:var(--muted);font-size:13px;padding:24px 0}
+@media (prefers-reduced-motion:no-preference){.stop{transition:box-shadow .2s}}
+@media (max-width:420px){.top h1{font-size:26px}.body{padding-left:0}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div class="eyebrow">Núremberg + Múnich · 3–8 dic 2026</div>
+  <h1>Navidad en Baviera</h1>
+  <div class="status" id="status"></div>
+</header>
+<nav class="tabs" aria-label="Secciones">
+  <div class="tabrow" id="tabs"></div>
+  <div class="searchbar"><label for="q" class="sr" style="position:absolute;left:-9999px">Buscar</label><input id="q" type="search" placeholder="Buscar sitio, tienda, calle…" autocomplete="off"></div>
+</nav>
+<main class="wrap" id="view"></main>
+<footer class="wrap">Horarios consultados en noviembre de 2026. Las casillas que marquéis se guardan en este móvil. <span id="offline"></span></footer>
+
+<script id="data" type="application/json">{
+"days": [
+{
+"id": "jue",
+"short": "Jue 3",
+"date": "Jueves 3 dic",
+"title": "Llegada a Núremberg",
+"city": "Núremberg",
+"iso": "2026-12-03",
+"intro": "Tarde de aterrizaje directo en la Navidad: Handwerkerhof, Käthe Wohlfahrt antes de que cierre a las 18:00 y el Christkindlesmarkt iluminado.",
+"notes": [
+"Entradas: nada que reservar hoy. Mercado gratis."
+],
+"stops": [
+{
+"t": "15:20",
+"q": "Llegada al aeropuerto de Núremberg",
+"qp": "Llegada al aeropuerto de Núremberg",
+"d": "",
+"w": "",
+"k": "mov",
+"a": "Flughafenstraße 100, 90411 Nürnberg"
+},
+{
+"t": "15:45",
+"q": "Metro U2 al hotel",
+"qp": "Metro U2 al hotel",
+"d": "La U2 va del aeropuerto al centro en 13 min, cada 10 min. Billete sencillo nivel A ≈ 3,90 € (máquina en la estación o app VGN).",
+"w": "U2 dirección Röthenbach, bajar en <b>Opernhaus<\/b> (una parada después de Hauptbahnhof). El hotel está a 2 min.",
+"k": "mov",
+"a": "Flughafenstraße 100, 90411 Nürnberg"
+},
+{
+"t": "16:10",
+"q": "Check-in B&amp;B Hotel Nürnberg-City",
+"qp": "Check-in B&B Hotel Nürnberg-City",
+"d": "Check-in desde las 15:00.",
+"w": "Frauentorgraben 37",
+"k": "mov",
+"a": "Frauentorgraben 37, 90443 Nürnberg"
+},
+{
+"t": "16:30",
+"q": "<b>Handwerkerhof<\/b> (Patio de los Artesanos)",
+"qp": "Handwerkerhof (Patio de los Artesanos)",
+"d": "Mini-pueblo medieval de casitas con entramado de madera dentro de la muralla, junto a la torre Königstor. Tiendas de juguetes de hojalata, figuras de estaño, velas, cerámica y Lebkuchen (Dornauers y Lebkuchen-Schmidt). Tiendas abiertas lun–vie hasta 18:30 y sáb 10–16. Qué comprar: figuras de estaño, juguetes de hojalata, velas decoradas y cerámica hecha allí mismo.",
+"w": "Am Königstor, 10 min a pie desde el hotel por el Frauentorgraben.",
+"k": "shop",
+"a": "Am Königstor, 90402 Nürnberg"
+},
+{
+"t": "17:00",
+"q": "Paseo por la Königstraße",
+"qp": "Paseo por la Königstraße",
+"d": "Calle comercial decorada que une la estación con el centro. Pasaréis por la <b>iglesia de San Lorenzo<\/b> (gótica, dos torres) y el puente Museumsbrücke sobre el río Pegnitz.",
+"w": "A pie, 12 min.",
+"k": "see",
+"a": "Lorenzer Platz 1, 90402 Nürnberg"
+},
+{
+"t": "17:15",
+"q": "<b>Käthe Wohlfahrt Núremberg<\/b>",
+"qp": "Käthe Wohlfahrt Núremberg",
+"d": "La tienda de Navidad más famosa de Alemania, abierta todo el año: bolas de cristal, cascanueces, pirámides de velas, adornos de madera del Erzgebirge. Buscad la pieza de la colección anual 2026, que solo se vende ese año. <b>Cierra a las 18:00 y el domingo<\/b>.",
+"w": "Plobenhofstraße 4, a 1 min del Hauptmarkt.",
+"k": "shop",
+"a": "Plobenhofstraße 4, 90403 Nürnberg"
+},
+{
+"t": "18:00",
+"q": "<b>Christkindlesmarkt<\/b>",
+"qp": "Christkindlesmarkt",
+"d": "El mercado navideño más famoso del mundo (documentado desde el s. XVII): unos 170 puestos de madera con techos de tela roja y blanca en la plaza Hauptmarkt. Ver: la iglesia Frauenkirche iluminada, la fuente dorada <b>Schöner Brunnen<\/b> (girad el anillo de latón de la reja y pedid un deseo), los ángeles dorados (Rauschgoldengel) y las figuritas de ciruela pasa (Zwetschgenmännle). Abierto 10:00–21:00. Qué comprar en los puestos: un ángel dorado, un Zwetschgenmännle, adornos de madera, estrellas de papel y la taza de Glühwein (se paga un depósito y os la podéis quedar de recuerdo).",
+"w": "En el Hauptmarkt.",
+"k": "xmas",
+"a": "Hauptmarkt, 90403 Nürnberg"
+},
+{
+"t": "18:30",
+"q": "<b>Paseo en la diligencia histórica<\/b> (Postkutsche)",
+"qp": "Paseo en la diligencia histórica (Postkutsche)",
+"d": "La diligencia de correos del Museo de la Comunicación recorre el casco antiguo navideño con cascabeles y caballos. Sale del mercado todos los días de 13:00 a 19:00, dura unos 15 min y cuesta unos 4–5 € por adulto. Si hay mucha cola, dejadla para el viernes por la tarde.",
+"w": "Junto al Hauptmarkt (seguid las señales \"Postkutsche\")",
+"k": "xmas",
+"a": "Hauptmarkt, 90403 Nürnberg"
+},
+{
+"t": "18:50",
+"q": "Mercado de las Ciudades Hermanas + mercado infantil",
+"qp": "Mercado de las Ciudades Hermanas + mercado infantil",
+"d": "Junto al principal: 23 puestos de las ciudades hermanadas con Núremberg (comida y artesanía de Escocia, Ucrania, China, Nicaragua…) y la Kinderweihnacht, con tiovivo antiguo y el Sternenhaus (casa de las estrellas).",
+"w": "Rathausplatz y Hans-Sachs-Platz, a 2 min.",
+"k": "xmas",
+"a": "Rathausplatz, 90403 Nürnberg"
+},
+{
+"t": "19:30",
+"q": "Cena: <b>Peter Pane<\/b>",
+"qp": "Cena: Peter Pane",
+"d": "Cadena alemana de hamburguesas, buen precio y rápida.",
+"w": "Königstraße 17",
+"k": "eat",
+"a": "Königstraße 17, 90402 Nürnberg"
+},
+{
+"t": "21:00",
+"q": "Paseo nocturno de vuelta",
+"qp": "Paseo nocturno de vuelta",
+"d": "Henkersteg (pasarela cubierta del verdugo) y el Weinstadel (antiguo almacén de vino con entramado), iluminados sobre el río. Postal típica.",
+"w": "Maxplatz → Frauentorgraben, 15 min a pie al hotel.",
+"k": "see",
+"a": "Henkersteg, 90403 Nürnberg"
+}
+]
+},
+{
+"id": "vie",
+"short": "Vie 4",
+"date": "Viernes 4 dic",
+"title": "Núremberg nazi y medieval",
+"city": "Núremberg",
+"iso": "2026-12-04",
+"intro": "El día más completo: amanecer en el recinto de los congresos nazis, free tour del casco antiguo, castillo imperial y la sala de los Juicios de Núremberg. Comprad un <b>TagesTicket<\/b> (billete de día, ≈ 8–9 €) en la app VGN: lo usaréis 4–5 veces.",
+"notes": [
+"Alternativa de cena: <b>Guerilla Gröstl<\/b> (Lorenzer Straße 23), pequeña y con salsas caseras."
+],
+"stops": [
+{
+"t": "06:00",
+"q": "Despertar",
+"qp": "Despertar",
+"d": "",
+"w": "",
+"k": "mov",
+"a": null
+},
+{
+"t": "06:30",
+"q": "Desayuno: <b>Der Bäcker Feihl<\/b>",
+"qp": "Desayuno: Der Bäcker Feihl",
+"d": "Panadería artesana con <b>café de especialidad<\/b>, abierta lun–sáb desde las 5:00. Alternativas al lado: <b>Der Beck<\/b> (5:00–20:00) y Brezen Kolb (Brezn recién hechas, desde 5:00). Desde aquí sale el tranvía.",
+"w": "Nürnberg Hbf, vestíbulo central (Mittelhalle), 8 min a pie del hotel",
+"k": "eat",
+"a": "Bahnhofsplatz 9, 90443 Nürnberg"
+},
+{
+"t": "07:20",
+"q": "Tranvía al recinto nazi",
+"qp": "Tranvía al recinto nazi",
+"d": "",
+"w": "Tranvía 8 desde Hauptbahnhof hasta la parada <b>Doku-Zentrum<\/b> (≈15 min).",
+"k": "mov",
+"a": "Bahnhofsplatz 9, 90443 Nürnberg"
+},
+{
+"t": "07:45",
+"q": "<b>Reichsparteitagsgelände<\/b> (recinto de los Congresos del Partido Nazi) al aire libre",
+"qp": "Reichsparteitagsgelände (recinto de los Congresos del Partido Nazi) al aire libre",
+"d": "Unos 4 km² de restos visibles y de acceso libre, con paneles explicativos. Ver: la <b>Kongresshalle<\/b> (coliseo nazi inacabado, para 50.000 personas), la <b>Große Straße<\/b> (avenida de granito de 2 km para desfiles) y la <b>Zeppelintribüne<\/b>, la tribuna donde habló Hitler ante las masas. Veréis amanecer sobre el lago Dutzendteich.",
+"w": "Circuito a pie de ≈1,5 h: Doku-Zentrum → orilla del lago → Große Straße → Zeppelinfeld → vuelta.",
+"k": "hist",
+"a": "Zeppelinstraße, 90471 Nürnberg"
+},
+{
+"t": "09:00",
+"q": "<b>Dokuzentrum Reichsparteitagsgelände<\/b>",
+"qp": "Dokuzentrum Reichsparteitagsgelände",
+"d": "Centro de documentación dentro de la Kongresshalle, <b>reabierto en noviembre 2026<\/b> tras 5 años de reforma con la nueva exposición <i>Núremberg y los Congresos del Partido<\/i>: cómo la propaganda nazi montaba estas concentraciones. Lun–vie 9–18 h. ≈ 7,50 €.",
+"w": "Bayernstraße 110",
+"k": "hist",
+"a": "Bayernstraße 110, 90478 Nürnberg"
+},
+{
+"t": "10:05",
+"q": "Vuelta al centro",
+"qp": "Vuelta al centro",
+"d": "Salid puntuales. Café para llevar: Machhörndl Kaffee (tueste propio, de los mejor valorados de la ciudad, abre a las 10:00), a 4 min de la parada de Lorenzkirche. Si vais justos para el tour, dejadlo para la tarde.",
+"w": "Tranvía 8 a Hauptbahnhof + U1 una parada a Lorenzkirche + 5 min a pie. Machhörndl: Brunnengasse 7–9.",
+"k": "mov",
+"a": "Brunnengasse 7, 90402 Nürnberg"
+},
+{
+"t": "10:45",
+"q": "<b>Free tour Civitatis<\/b> (2 h 30 min)",
+"qp": "Free tour Civitatis (2 h 30 min)",
+"d": "Punto de encuentro: <b>Frauenkirche<\/b>. Casco antiguo: Hauptmarkt, Schöner Brunnen, Hospital del Espíritu Santo, zona del castillo y plaza Tiergärtnertor. Propina al final (≈10 €/persona). A las 12:00 en punto, en la fachada de la Frauenkirche, el reloj del Männleinlaufen hace desfilar a los siete príncipes electores ante el emperador (3 min): si a esa hora el grupo está lejos, pedidle al guía que pase por allí. Es la única ocasión del viaje para verlo.",
+"w": "Hauptmarkt 14",
+"k": "see",
+"a": "Hauptmarkt 14, 90403 Nürnberg"
+},
+{
+"t": "13:15",
+"q": "<b>Kaiserburg<\/b> (Castillo Imperial)",
+"qp": "Kaiserburg (Castillo Imperial)",
+"d": "Uno de los castillos medievales más importantes de Europa, residencia de los emperadores del Sacro Imperio. Entrada completa: Palas con la capilla doble, museo, el <b>Pozo Profundo<\/b> (50 m, enseñan su profundidad con una vela) y la <b>torre Sinwell<\/b>, con la mejor vista de la ciudad. Invierno 10–16 h. ≈ 10 €. El free tour os deja muy cerca.",
+"w": "Burg 17",
+"k": "see",
+"a": "Burg 17, 90403 Nürnberg"
+},
+{
+"t": "14:30",
+"q": "Comida rápida en el mercado",
+"qp": "Comida rápida en el mercado",
+"d": "<b>Drei im Weggla<\/b>: tres salchichas de Núremberg en panecillo (≈4–5 €). Lo típico y lo más parecido a una hamburguesa que hay en el mercado.",
+"w": "Bajando al Hauptmarkt (8 min).",
+"k": "eat",
+"a": "Hauptmarkt, 90403 Nürnberg"
+},
+{
+"t": "15:00",
+"q": "<b>El Christkind en el mercado<\/b>",
+"qp": "El Christkind en el mercado",
+"d": "El Christkind, el \"Niño Jesús\" de Núremberg (una joven con túnica dorada y corona), recorre su mercado los jueves y viernes de 15:00 a 15:45 saludando a la gente (horario de 2025; confirmad el de 2026 en christkindlesmarkt.de).",
+"w": "Hauptmarkt",
+"k": "xmas",
+"a": "Hauptmarkt, 90403 Nürnberg"
+},
+{
+"t": "15:30",
+"q": "Metro a la Sala 600",
+"qp": "Metro a la Sala 600",
+"d": "",
+"w": "U1 desde Lorenzkirche hasta <b>Bärenschanze<\/b> (≈6 min) + 200 m.",
+"k": "mov",
+"a": "Bärenschanzstraße 72, 90429 Nürnberg"
+},
+{
+"t": "15:45",
+"q": "<b>Memorium Nürnberger Prozesse<\/b> (Sala 600)",
+"qp": "Memorium Nürnberger Prozesse (Sala 600)",
+"d": "La sala original del Palacio de Justicia donde se juzgó a Göring, Hess y otros dirigentes nazis en 1945–46, con exposición encima sobre el juicio y su legado. Abierto mi–lun 10–18 h (<b>martes cerrado<\/b>), última entrada 17:00: entrando a las 15:45 tenéis hasta las 18:00. ≈ 7,50 €. A veces la sala cierra por actos: mirad la web antes.",
+"w": "Bärenschanzstraße 72",
+"k": "hist",
+"a": "Bärenschanzstraße 72, 90429 Nürnberg"
+},
+{
+"t": "17:45",
+"q": "Vuelta al centro",
+"qp": "Vuelta al centro",
+"d": "",
+"w": "U1 a Lorenzkirche.",
+"k": "mov",
+"a": null
+},
+{
+"t": "18:00",
+"q": "<b>Butlers<\/b>",
+"qp": "Butlers",
+"d": "Cadena alemana de decoración y hogar con una gran sección navideña de temporada: bolas, figuras, luces, velas, menaje de Navidad. Abre hasta las 20:00.",
+"w": "Kaiserstraße 1–9 (a 3 min de Lorenzkirche)",
+"k": "shop",
+"a": "Kaiserstraße 1, 90403 Nürnberg"
+},
+{
+"t": "18:35",
+"q": "<b>Wicklein Lebküchnerei<\/b> y <b>Lebkuchen-Schmidt<\/b> + Christkindlesmarkt (2ª vuelta)",
+"qp": "Wicklein Lebküchnerei y Lebkuchen-Schmidt + Christkindlesmarkt (2ª vuelta)",
+"d": "Las dos casas de Lebkuchen (pan de especias de Núremberg, denominación protegida) con latas de colección navideñas preciosas. Wicklein abre en diciembre hasta las 20:00. Después, compras con calma en los puestos y Glühwein en la taza de recuerdo.",
+"w": "Hauptmarkt 7 y Plobenhofstraße 6",
+"k": "shop",
+"a": "Hauptmarkt 7, 90403 Nürnberg"
+},
+{
+"t": "19:45",
+"q": "Cena: <b>Hans im Glück<\/b>",
+"qp": "Cena: Hans im Glück",
+"d": "Hamburguesería alemana de cadena, decoración de bosque de abedules.",
+"w": "Königstraße 74 (junto a la estación)",
+"k": "eat",
+"a": "Königstraße 74, 90402 Nürnberg"
+},
+{
+"t": "21:00",
+"q": "Fotos nocturnas",
+"qp": "Fotos nocturnas",
+"d": "Calle <b>Weißgerbergasse<\/b> (la mejor conservada de casas con entramado) y el <b>Kettensteg<\/b> (puente colgante de 1824).",
+"w": "Desde el centro, 10 min a pie; luego 10 min al hotel.",
+"k": "see",
+"a": "Weißgerbergasse, 90403 Nürnberg"
+}
+]
+},
+{
+"id": "sab",
+"short": "Sáb 5",
+"date": "Sábado 5 dic",
+"title": "Núremberg → Múnich",
+"city": "Núremberg · Múnich",
+"iso": "2026-12-05",
+"intro": "Mañana de fotos y compras en Núremberg, tren regional a las 12:08 y primera tarde en Múnich con su free tour.",
+"notes": [
+"El mismo <b>Bayern-Ticket<\/b> os sirve el resto del sábado en Múnich (S-Bahn, metro y tranvía), así que esa tarde no hace falta comprar más billetes."
+],
+"stops": [
+{
+"t": "06:00",
+"q": "Despertar y maletas hechas",
+"qp": "Despertar y maletas hechas",
+"d": "Dejad todo listo para salir a las 11:35.",
+"w": "",
+"k": "mov",
+"a": null
+},
+{
+"t": "06:40",
+"q": "Desayuno: <b>Der Bäcker Feihl<\/b> o <b>Der Beck<\/b>",
+"qp": "Desayuno: Der Bäcker Feihl o Der Beck",
+"d": "Las dos panaderías de la estación abren a las 5:00 también el sábado; Feihl sirve café de especialidad.",
+"w": "Nürnberg Hbf, vestíbulo central (8 min a pie del hotel)",
+"k": "eat",
+"a": "Bahnhofsplatz 9, 90443 Nürnberg"
+},
+{
+"t": "07:15",
+"q": "Paseo fotográfico al amanecer",
+"qp": "Paseo fotográfico al amanecer",
+"d": "Bajad por la Königstraße (15 min). Casco antiguo vacío y con luces navideñas: Henkersteg y Weinstadel, Kettensteg, Fleischbrücke (puente de piedra de 1598 con un buey en la portada).",
+"w": "Maxplatz y orillas del Pegnitz",
+"k": "see",
+"a": "Fleischbrücke, 90403 Nürnberg"
+},
+{
+"t": "09:00",
+"q": "Café de especialidad take away",
+"qp": "Café de especialidad take away",
+"d": "<b>Rösttrommel<\/b>, tostador propio en el barrio de San Sebaldo. El sábado abre a las 9:00 (entre semana a las 8:00). Café para llevar y su café en grano, buen recuerdo para casa.",
+"w": "Äußere Laufer Gasse 34",
+"k": "cafe",
+"a": "Äußere Laufer Gasse 34, 90403 Nürnberg"
+},
+{
+"t": "09:30",
+"q": "Lebkuchen recién hecho en Wicklein",
+"qp": "Lebkuchen recién hecho en Wicklein",
+"d": "Si no comprasteis ayer. Abre a las 9:30 en diciembre. Lebkuchen recién horneado y café en la tienda del Hauptmarkt, y las latas navideñas de colección, que decoran solas.",
+"w": "Hauptmarkt 7",
+"k": "shop",
+"a": "Hauptmarkt 7, 90403 Nürnberg"
+},
+{
+"t": "10:00",
+"q": "<b>Compras finales<\/b> en el Christkindlesmarkt y <b>Käthe Wohlfahrt<\/b>",
+"qp": "Compras finales en el Christkindlesmarkt y Käthe Wohlfahrt",
+"d": "Ambos abren a las 10:00. A primera hora del sábado hay menos gente; después se llena.",
+"w": "Hauptmarkt / Plobenhofstraße 4",
+"k": "shop",
+"a": "Plobenhofstraße 4, 90403 Nürnberg"
+},
+{
+"t": "10:45",
+"q": "<b>Kunst &amp; Handwerk<\/b> en el Fembo-Haus (si ya ha abierto) o, si no, el Museo del Juguete (Spielzeugmuseum, abre a las 10:00, ≈7,50 €): juguetes de hojalata, casas de muñecas y trenes de Núremberg, la capital mundial del juguete",
+"qp": "Kunst & Handwerk en el Fembo-Haus (si ya ha abierto) o, si no, el Museo del Juguete (Spielzeugmuseum, abre a las 10:00, ≈7,50 €): juguetes de hojalata, casas de muñecas y trenes de Núremberg, la capital mundial del juguete",
+"d": "Mercado de artesanía de Adviento dentro de la única casa de mercader renacentista que queda en Núremberg: cerámica, vidrio, madera, textiles y adornos de artesanos de la región. Se celebra cada año a principios de diciembre (en 2025 empezó el 5 dic), 10–18 h. Mirad las fechas de 2026 en la web de los museos de Núremberg.",
+"w": "Burgstraße 15 (4 min del Hauptmarkt)",
+"k": "shop",
+"a": "Burgstraße 15, 90403 Nürnberg"
+},
+{
+"t": "11:15",
+"q": "<b>Søstrene Grene<\/b>",
+"qp": "Søstrene Grene",
+"d": "Tienda danesa de decoración y hogar, muy barata, con colección de Navidad de estilo nórdico (adornos de papel, madera, velas). Queda de camino al hotel.",
+"w": "Breite Gasse 59",
+"k": "shop",
+"a": "Breite Gasse 59, 90402 Nürnberg"
+},
+{
+"t": "11:35",
+"q": "Check-out",
+"qp": "Check-out",
+"d": "Límite 12:00, pero salid antes: el tren sale a las 12:08 del andén 5.",
+"w": "Frauentorgraben 37",
+"k": "mov",
+"a": "Frauentorgraben 37, 90443 Nürnberg"
+},
+{
+"t": "11:40",
+"q": "Hotel → estación",
+"qp": "Hotel → estación",
+"d": "8 min a pie (700 m) o U2 una parada de Opernhaus a Hauptbahnhof (también la cubre el Bayern-Ticket). Estad en el andén hacia las 11:55: en el regional no hay asientos reservados y el sábado suele ir lleno.",
+"w": "",
+"k": "mov",
+"a": "Bahnhofsplatz 9, 90443 Nürnberg"
+},
+{
+"t": "12:08",
+"q": "Tren regional RE1 4021 Nürnberg Hbf → München Hbf",
+"qp": "Tren regional RE1 4021 Nürnberg Hbf → München Hbf",
+"d": "Sale del <b>andén 5 (sectores C–F)<\/b> y llega a las <b>13:48 al andén 19<\/b>: 1 h 40 min, desviado por las obras. Billete: <b>Bayern-Ticket<\/b> de 2.ª clase para 2 personas, 44 €, ya comprado y sin posibilidad de anulación. Vale para todo el sábado 5, hasta las 3:00 del domingo, en trenes regionales y S-Bahn de Baviera, y lo aceptan también el metro, tranvía y bus de Núremberg y de Múnich. El revisor pide el billete junto con el DNI o pasaporte de quien lo compró. Mirad en DB Navigator antes de salir por si cambia el andén.",
+"w": "",
+"k": "mov",
+"a": "Bahnhofsplatz 9, 90443 Nürnberg"
+},
+{
+"t": "13:48",
+"q": "München Hbf → Hotel Andra",
+"qp": "München Hbf → Hotel Andra",
+"d": "8 min a pie por la Goethestraße hacia el sur. Check-in desde las 14:00.",
+"w": "",
+"k": "mov",
+"a": "Goethestraße 38, 80336 München"
+},
+{
+"t": "14:40",
+"q": "Mercado navideño de <b>Sendlinger Tor<\/b>",
+"qp": "Mercado navideño de Sendlinger Tor",
+"d": "Mercado de barrio junto a una de las puertas medievales de la ciudad.",
+"w": "Sendlinger-Tor-Platz (10 min a pie del hotel)",
+"k": "xmas",
+"a": "Sendlinger-Tor-Platz, 80336 München"
+},
+{
+"t": "15:00",
+"q": "<b>Asamkirche<\/b>",
+"qp": "Asamkirche",
+"d": "Iglesia barroca diminuta y espectacular, construida por los hermanos Asam como capilla privada: oro, mármol y estuco por todas partes. Gratis, 10 min.",
+"w": "Sendlinger Straße 32",
+"k": "see",
+"a": "Sendlinger Straße 32, 80331 München"
+},
+{
+"t": "15:10",
+"q": "<b>Münchner Feuerzangenbowle<\/b>",
+"qp": "Münchner Feuerzangenbowle",
+"d": "Una caldera gigante de 9.000 litros de <i>Feuerzangenbowle<\/i>: vino caliente sobre el que arde un pilón de azúcar empapado en ron. Un clásico del invierno muniqués (del 23 nov al 6 ene, sábados desde las 12:00). Una taza para el camino.",
+"w": "Blumenstraße 22, detrás de la Schrannenhalle (5 min a pie)",
+"k": "xmas",
+"a": "Blumenstraße 22, 80331 München"
+},
+{
+"t": "15:25",
+"q": "Café: <b>Vits der Kaffee<\/b>",
+"qp": "Café: Vits der Kaffee",
+"d": "El pionero del café de especialidad en Múnich (sábado hasta las 18:00). Si vais justos, <b>Sweet Spot Kaffee<\/b> está en el mismo Viktualienmarkt.",
+"w": "Rumfordstraße 49 / Heiliggeiststraße 1",
+"k": "cafe",
+"a": "Rumfordstraße 49, 80469 München"
+},
+{
+"t": "15:40",
+"q": "<b>Holz-Leute<\/b> + Viktualienmarkt",
+"qp": "Holz-Leute + Viktualienmarkt",
+"d": "La tienda pequeña más antigua del casco viejo: todo de madera, desde utensilios de cocina y juguetes hasta figuras y adornos navideños. Dos plantas. Sábado 10–18 h. Al lado, el Viktualienmarkt (mercado gastronómico desde 1807) y la tienda de <b>Lebkuchen-Schmidt<\/b>.",
+"w": "Viktualienmarkt 2 (esquina con Marienplatz) / Westenriederstraße 6",
+"k": "shop",
+"a": "Viktualienmarkt 2, 80331 München"
+},
+{
+"t": "16:00",
+"q": "<b>Käthe Wohlfahrt Múnich<\/b>",
+"qp": "Käthe Wohlfahrt Múnich",
+"d": "La nueva tienda de Navidad todo el año de Käthe Wohlfahrt en Múnich: dos plantas con los clásicos de la casa, novedades y piezas inspiradas en Múnich. Lun–sáb 10–18 h.",
+"w": "Petersplatz 9 (junto a la iglesia de San Pedro, 2 min de Marienplatz)",
+"k": "shop",
+"a": "Petersplatz 9, 80331 München"
+},
+{
+"t": "16:45",
+"q": "<b>Free tour Civitatis Múnich<\/b> (2–2,5 h)",
+"qp": "Free tour Civitatis Múnich (2–2,5 h)",
+"d": "Encuentro en <b>Marienplatz, frente a la Columna de María<\/b>. Casco antiguo: Marienplatz y Ayuntamiento Nuevo, catedral Frauenkirche, Hofbräuhaus y alrededores. Propina ≈10 €/persona.",
+"w": "Marienplatz",
+"k": "see",
+"a": "Marienplatz, 80331 München"
+},
+{
+"t": "19:10",
+"q": "<b>Ludwig Beck<\/b>",
+"qp": "Ludwig Beck",
+"d": "Gran almacén histórico de Múnich (\"Kaufhaus der Sinne\"), famoso por sus escaparates de Navidad; sección de hogar y adornos. Sábado hasta las 20:00. Si os sobra un rato, Butlers (decoración y sección navideña) está en Tal 26, a 3 min, y también cierra a las 20:00.",
+"w": "Marienplatz 11",
+"k": "shop",
+"a": "Marienplatz 11, 80331 München"
+},
+{
+"t": "20:00",
+"q": "<b>Weihnachtsdorf<\/b> de la Residenz",
+"qp": "Weihnachtsdorf de la Residenz",
+"d": "El mercado más bonito de Múnich, en el patio Kaiserhof del palacio real: casitas de cuento, figuras animadas, artesanía. Hasta las 21:00.",
+"w": "Residenzstraße 1",
+"k": "xmas",
+"a": "Residenzstraße 1, 80333 München"
+},
+{
+"t": "20:30",
+"q": "<b>Mercado medieval<\/b> (Adventsspektakel)",
+"qp": "Mercado medieval (Adventsspektakel)",
+"d": "Mercado ambientado en la Edad Media: herreros trabajando, vidrieros, antorchas, hidromiel y <i>Feuerzangenbowle<\/i> (ponche flameado). Fines de semana con juglares y espectáculo de fuego. Hasta las 21:00 (si no os da tiempo, podéis volver el lunes por la noche).",
+"w": "Wittelsbacherplatz (Brienner Str. 6–10)",
+"k": "xmas",
+"a": "Brienner Straße 8, 80333 München"
+},
+{
+"t": "21:00",
+"q": "<b>Glockenspiel nocturno<\/b> (Nachtspiel)",
+"qp": "Glockenspiel nocturno (Nachtspiel)",
+"d": "Cada noche a las 21:00 sale en la torre del Ayuntamiento Nuevo el sereno tocando el cuerno y un ángel bendice al Münchner Kindl, el niño monje símbolo de la ciudad. Dura un par de minutos y la plaza está iluminada con el árbol de Navidad.",
+"w": "Marienplatz (8 min a pie del mercado medieval)",
+"k": "xmas",
+"a": "Marienplatz, 80331 München"
+},
+{
+"t": "21:10",
+"q": "Cena: <b>Hans im Glück Tal<\/b>",
+"qp": "Cena: Hans im Glück Tal",
+"d": "Abre hasta medianoche.",
+"w": "Tal 10 (5 min de Marienplatz)",
+"k": "eat",
+"a": "Tal 10, 80331 München"
+},
+{
+"t": "22:15",
+"q": "Vuelta al hotel",
+"qp": "Vuelta al hotel",
+"d": "Incluido en el Bayern-Ticket (válido hasta las 3:00).",
+"w": "S-Bahn de Marienplatz a Hauptbahnhof (2 paradas) o 25 min a pie.",
+"k": "mov",
+"a": "Goethestraße 38, 80336 München"
+}
+]
+},
+{
+"id": "dom",
+"short": "Dom 6",
+"date": "Domingo 6 dic",
+"title": "Dachau y mercados de Múnich",
+"city": "Múnich",
+"iso": "2026-12-06",
+"intro": "Mañana en el memorial de Dachau y tarde de Navidad pura: mercado del Englischer Garten, la mayor colección de belenes del mundo (1 € los domingos), villancicos en Marienplatz, el mercado visto desde la torre del Alter Peter y cena en Tollwood. Es San Nicolás (Nikolaustag), muy celebrado en Baviera. <b>Tiendas cerradas<\/b>: hoy no hay compras, solo mercados.",
+"notes": [
+"Billete: una <b>Tageskarte zona M-1<\/b> del MVV (≈10–11 € por persona, o la de grupo, más barata para 2) cubre S-Bahn, bus 726 de Dachau y metro todo el día. Compradla en la app MVV o en la máquina de la estación."
+],
+"stops": [
+{
+"t": "06:00",
+"q": "Despertar",
+"qp": "Despertar",
+"d": "",
+"w": "",
+"k": "mov",
+"a": null
+},
+{
+"t": "07:15",
+"q": "Desayuno: <b>Höflinger<\/b> (panadería)",
+"qp": "Desayuno: Höflinger (panadería)",
+"d": "Abre a las 4:30 también en domingo. Bocadillos, Brezn, bollería y café para llevar. Está en la estación, justo donde cogéis el tren.",
+"w": "München Hbf, Querbahnsteighalle (frente a las vías 23/24), 8 min a pie del hotel",
+"k": "eat",
+"a": "Bayerstraße 10A, 80335 München"
+},
+{
+"t": "08:05",
+"q": "Salida hacia Dachau",
+"qp": "Salida hacia Dachau",
+"d": "S-Bahn cada 20 min en domingo.",
+"w": "<b>S2 dirección Petershausen/Altomünster<\/b> hasta <b>Dachau Bahnhof<\/b> (≈25 min) → <b>bus 726<\/b> dirección Saubachsiedlung hasta la parada <b>KZ-Gedenkstätte<\/b> (≈10 min).",
+"k": "mov",
+"a": "Bayerstraße 10A, 80335 München"
+},
+{
+"t": "09:00",
+"q": "<b>KZ-Gedenkstätte Dachau<\/b> (Memorial del campo de concentración)",
+"qp": "KZ-Gedenkstätte Dachau (Memorial del campo de concentración)",
+"d": "El primer campo de concentración nazi (1933), modelo para todos los demás; liberado por EE. UU. en abril de 1945. Ver: la puerta con <i>Arbeit macht frei<\/i>, la plaza de recuento, la <b>exposición principal<\/b> en el antiguo edificio de servicios (destino de los presos), los barracones reconstruidos, el búnker de celdas, los memoriales religiosos y la zona del <b>crematorio<\/b> (cierra 16:30). Entrada gratuita, 9–17 h. Audioguía de pago en el centro de visitantes. Calculad 3–3,5 h.",
+"w": "Pater-Roth-Straße 2a, Dachau",
+"k": "hist",
+"a": "Pater-Roth-Straße 2a, 85221 Dachau"
+},
+{
+"t": "12:45",
+"q": "Vuelta a Múnich",
+"qp": "Vuelta a Múnich",
+"d": "",
+"w": "Bus 726 a Dachau Bahnhof + S2 a Hauptbahnhof.",
+"k": "mov",
+"a": "Bayerstraße 10A, 80335 München"
+},
+{
+"t": "13:45",
+"q": "Comida: <b>Hans im Glück Türkenstraße<\/b>",
+"qp": "Comida: Hans im Glück Türkenstraße",
+"d": "Junto a la universidad, de camino al Englischer Garten.",
+"w": "Türkenstraße 79 (U-Bahn desde Hbf hasta Universität y 5 min a pie)",
+"k": "eat",
+"a": "Türkenstraße 79, 80799 München"
+},
+{
+"t": "14:40",
+"q": "<b>Christkindlmarkt am Chinesischen Turm<\/b>",
+"qp": "Christkindlmarkt am Chinesischen Turm",
+"d": "Mercado pequeño y muy acogedor en pleno Englischer Garten, alrededor de la pagoda de madera del Chinesischer Turm: casitas iluminadas en el bosque, artesanía local (figuras de belén, cerámica), tiovivo antiguo, música de viento y <b>Eisstockschießen<\/b> (curling bávaro). Mié–dom; fines de semana 11:00–20:30.",
+"w": "Englischer Garten 3 (U3/U6 a Giselastraße + 15 min a pie por el parque)",
+"k": "xmas",
+"a": "Englischer Garten 3, 80538 München"
+},
+{
+"t": "15:35",
+"q": "Paseo por el Englischer Garten hasta la Eisbachwelle",
+"qp": "Paseo por el Englischer Garten hasta la Eisbachwelle",
+"d": "Hacia el sur del parque hasta la ola donde se hace surf todo el año, incluso en invierno.",
+"w": "A pie, ≈25 min",
+"k": "see",
+"a": "Prinzregentenstraße 1, 80538 München"
+},
+{
+"t": "16:05",
+"q": "<b>Bayerisches Nationalmuseum: colección de belenes<\/b>",
+"qp": "Bayerisches Nationalmuseum: colección de belenes",
+"d": "La colección de belenes (Krippen) más importante del mundo: unas 60 escenas del Nacimiento de Baviera, Tirol, Nápoles y Sicilia, con los espectaculares belenes napolitanos del s. XVIII. Solo se expone de noviembre a enero. <b>Domingo: 1 €.<\/b> Cierra a las 17:00.",
+"w": "Prinzregentenstraße 3 (al lado de la Eisbachwelle)",
+"k": "xmas",
+"a": "Prinzregentenstraße 3, 80538 München"
+},
+{
+"t": "17:00",
+"q": "Paseo por la Maximilianstraße",
+"qp": "Paseo por la Maximilianstraße",
+"d": "La avenida de lujo de Múnich, iluminada para Navidad, con escaparates decorados y el Teatro Nacional al final.",
+"w": "A pie, 20 min hasta Marienplatz",
+"k": "see",
+"a": "Maximilianstraße, 80539 München"
+},
+{
+"t": "17:30",
+"q": "<b>Canto de Adviento desde el balcón del Ayuntamiento<\/b>",
+"qp": "Canto de Adviento desde el balcón del Ayuntamiento",
+"d": "Villancicos en directo desde el balcón del Ayuntamiento Nuevo (dom–jue, 17:30, ≈30 min).",
+"w": "Marienplatz",
+"k": "xmas",
+"a": "Marienplatz, 80331 München"
+},
+{
+"t": "18:00",
+"q": "<b>Torre del Alter Peter<\/b>",
+"qp": "Torre del Alter Peter",
+"d": "La iglesia más antigua de Múnich. Subís 306 escalones (sin ascensor) hasta un mirador a 56 m: veréis el mercado de Marienplatz iluminado desde arriba y el árbol de 25 m. 5 €. Fines de semana de invierno hasta las 19:30 (última subida 19:00).",
+"w": "Rindermarkt 1 / Petersplatz",
+"k": "see",
+"a": "Rindermarkt 1, 80331 München"
+},
+{
+"t": "18:40",
+"q": "<b>Christkindlmarkt<\/b> de Marienplatz y <b>Kripperlmarkt<\/b>",
+"qp": "Christkindlmarkt de Marienplatz y Kripperlmarkt",
+"d": "El mercado más antiguo de Múnich (domingo hasta las 20:00) y, junto a San Pedro, el mayor mercado de belenes de Alemania: figuras talladas, casitas, establos y accesorios para montar vuestro belén.",
+"w": "Marienplatz / Rindermarkt",
+"k": "xmas",
+"a": "Rindermarkt, 80331 München"
+},
+{
+"t": "19:30",
+"q": "<b>Tollwood Winterfestival<\/b>",
+"qp": "Tollwood Winterfestival",
+"d": "El mercado \"alternativo\": carpas enormes con un bazar de artesanía y comercio justo (cerámica, textiles, lámparas, adornos originales), comida de todo el mundo, conciertos y ambiente festivo. Entrada gratis. Cenad aquí (comida de muchos países y Bratwurstsemmel).",
+"w": "Theresienwiese (U4/U5 desde Karlsplatz hasta Theresienwiese; al lado del hotel)",
+"k": "xmas",
+"a": "Theresienwiese, 80336 München"
+},
+{
+"t": "21:30",
+"q": "Hotel",
+"qp": "Hotel",
+"d": "5–10 min a pie.",
+"w": "Goethestraße 38",
+"k": "mov",
+"a": "Goethestraße 38, 80336 München"
+}
+]
+},
+{
+"id": "lun",
+"short": "Lun 7",
+"date": "Lunes 7 dic",
+"title": "Neuschwanstein y Linderhof",
+"city": "Múnich",
+"iso": "2026-12-07",
+"intro": "Excursión de Civitatis de 10 h 30 min en autobús a los dos castillos de Luis II, el \"Rey Loco\" de Baviera. Por la noche, mercados y compras (los lunes las tiendas abren hasta las 20:00).",
+"notes": [
+"Si la excursión vuelve tarde, id directos a Max Krug antes de las 20:00 y dejad las Stachus Passagen para el martes."
+],
+"stops": [
+{
+"t": "06:00",
+"q": "Despertar",
+"qp": "Despertar",
+"d": "",
+"w": "",
+"k": "mov",
+"a": null
+},
+{
+"t": "06:45",
+"q": "Desayuno y bocadillo para el mediodía: <b>Rischart<\/b> o <b>Höflinger<\/b>",
+"qp": "Desayuno y bocadillo para el mediodía: Rischart o Höflinger",
+"d": "Rischart (panadería tradicional muniquesa, abre a las 6:00) y Höflinger (desde las 4:30), ambas en la estación. Comprad también el bocadillo: en invierno los puestos de Hohenschwangau son pocos y caros.",
+"w": "München Hbf: Rischart en la planta subterránea, Höflinger frente a las vías 23/24 (8 min a pie del hotel)",
+"k": "eat",
+"a": "Bayerstraße 10A, 80335 München"
+},
+{
+"t": "≈07:45",
+"q": "Encuentro de la excursión",
+"qp": "Encuentro de la excursión",
+"d": "<b>Hora exacta en vuestro bono<\/b> (estas salidas suelen ser sobre las 8:00); llegad 15 min antes. Punto: <b>arco de Karlstor<\/b>. Llevad efectivo para las entradas.",
+"w": "Karlsplatz (Stachus), 10 min a pie de la estación",
+"k": "mov",
+"a": "Karlsplatz, 80335 München"
+},
+{
+"t": "≈10:00",
+"q": "Llegada a <b>Hohenschwangau<\/b>",
+"qp": "Llegada a Hohenschwangau",
+"d": "Tras ≈2 h de autobús por los prealpes. Subida a pie de 1,5 km (≈30 min) al castillo: en invierno no hay bus lanzadera.",
+"w": "Pueblo al pie del castillo",
+"k": "mov",
+"a": "Alpseestraße 30, 87645 Schwangau"
+},
+{
+"t": "≈10:45",
+"q": "<b>Castillo de Neuschwanstein<\/b>",
+"qp": "Castillo de Neuschwanstein",
+"d": "El castillo que inspiró a Disney, construido por Luis II como homenaje a las óperas de Wagner y que nunca terminó. Visita interior en grupo con audioguía en español: Sala del Trono, Sala de los Cantores, gruta artificial y los aposentos del rey. Entrada 24 € en efectivo al guía.",
+"w": "Neuschwansteinstraße 20, Schwangau",
+"k": "see",
+"a": "Neuschwansteinstraße 20, 87645 Schwangau"
+},
+{
+"t": "≈12:00",
+"q": "Bajada al <b>lago Alpsee<\/b> y tiempo libre (1–1,5 h)",
+"qp": "Bajada al lago Alpsee y tiempo libre (1–1,5 h)",
+"d": "Lago de montaña junto al castillo amarillo de <b>Hohenschwangau<\/b> (casa de infancia de Luis II, se ve por fuera). Comed el bocadillo. El puente Marienbrücke, con la foto clásica, suele estar <b>cerrado en invierno<\/b> por hielo.",
+"w": "Alpsee",
+"k": "see",
+"a": "Alpseestraße 30, 87645 Schwangau"
+},
+{
+"t": "≈14:30",
+"q": "<b>Palacio de Linderhof<\/b>",
+"qp": "Palacio de Linderhof",
+"d": "El único palacio que Luis II vio terminado: pequeño, rococó y recargadísimo, inspirado en Versalles. Ver: el dormitorio, la sala de los espejos y la mesa que subía desde la cocina para que el rey comiera solo. En invierno las fuentes y estatuas del jardín están tapadas. Entrada 14 € en efectivo (o 38 € combinada con Neuschwanstein).",
+"w": "Linderhof, Ettal (1 h de bus)",
+"k": "see",
+"a": "Linderhof 12, 82488 Ettal"
+},
+{
+"t": "≈18:30",
+"q": "Regreso a Múnich",
+"qp": "Regreso a Múnich",
+"d": "Fin en el punto de salida.",
+"w": "Karlstor",
+"k": "mov",
+"a": "Karlsplatz, 80335 München"
+},
+{
+"t": "18:35",
+"q": "<b>Butlers<\/b> y <b>Søstrene Grene<\/b> en las Stachus Passagen",
+"qp": "Butlers y Søstrene Grene en las Stachus Passagen",
+"d": "Galería comercial subterránea justo debajo de la plaza donde os deja el autobús. Dos tiendas de decoración con sección navideña: Butlers (más clásica) y Søstrene Grene (nórdica y barata). Las tiendas en Múnich cierran normalmente a las 20:00.",
+"w": "Karlsplatz 9 (bajada junto al Karlstor)",
+"k": "shop",
+"a": "Karlsplatz 9, 80335 München"
+},
+{
+"t": "19:15",
+"q": "<b>Max Krug<\/b>",
+"qp": "Max Krug",
+"d": "Tienda tradicional de recuerdos bávaros: relojes de cuco, cascanueces, cajas de música, jarras de cerveza y figuras navideñas. Abierta hasta las 20:00.",
+"w": "Neuhauser Straße 2 (al salir del Karlstor)",
+"k": "shop",
+"a": "Neuhauser Straße 2, 80331 München"
+},
+{
+"t": "19:50",
+"q": "<b>Kripperlmarkt<\/b> y Christkindlmarkt",
+"qp": "Kripperlmarkt y Christkindlmarkt",
+"d": "Paseo por la calle peatonal Neuhauser-/Kaufingerstraße con puestos de belenes y figuras de madera tallada, hasta Marienplatz. Mercados hasta las 21:00.",
+"w": "Neuhauser Str. → Marienplatz",
+"k": "xmas",
+"a": "Neuhauser Straße, 80331 München"
+},
+{
+"t": "20:15",
+"q": "<b>Mercado medieval<\/b> (opcional)",
+"qp": "Mercado medieval (opcional)",
+"d": "Si el sábado no os dio tiempo: herreros, antorchas, hidromiel y Feuerzangenbowle. Cierra a las 21:00.",
+"w": "Wittelsbacherplatz (8 min a pie de Marienplatz)",
+"k": "xmas",
+"a": "Brienner Straße 8, 80333 München"
+},
+{
+"t": "21:00",
+"q": "Cena: <b>Hans im Glück Goetheplatz<\/b>",
+"qp": "Cena: Hans im Glück Goetheplatz",
+"d": "Hamburguesería cerca del hotel: cenáis y quedáis a un paso de la cama.",
+"w": "Goetheplatz 2 (U3/U6 hasta Goetheplatz, ≈10 min)",
+"k": "eat",
+"a": "Goetheplatz 2, 80337 München"
+},
+{
+"t": "22:00",
+"q": "Hotel",
+"qp": "Hotel",
+"d": "10 min a pie por la Goethestraße.",
+"w": "Goethestraße 38",
+"k": "mov",
+"a": "Goethestraße 38, 80336 München"
+}
+]
+},
+{
+"id": "mar",
+"short": "Mar 8",
+"date": "Martes 8 dic",
+"title": "Compras y vuelta a casa",
+"city": "Múnich",
+"iso": "2026-12-08",
+"intro": "Mañana dedicada a la decoración y los últimos caprichos, con margen para estar en el aeropuerto a las 14:45 (2 h antes del vuelo). El 8 de diciembre <b>no es festivo en Baviera<\/b>: todo abre normal.",
+"notes": [
+"Alternativa de desayuno: <b>Man Versus Machine<\/b> (Müllerstraße 23, a 10 min del hotel), café de especialidad que según su web abre entre semana desde las 8:00. Si vais ahí, seguid luego por Sendlinger Straße hasta el Viktualienmarkt."
+],
+"stops": [
+{
+"t": "06:00",
+"q": "Despertar y maletas",
+"qp": "Despertar y maletas",
+"d": "",
+"w": "",
+"k": "mov",
+"a": null
+},
+{
+"t": "07:15",
+"q": "Check-out y <b>dejar las maletas en recepción<\/b>",
+"qp": "Check-out y dejar las maletas en recepción",
+"d": "Check-out límite 11:00. Confirmad antes con el hotel que os guardan el equipaje hasta las 13:15.",
+"w": "Goethestraße 38",
+"k": "mov",
+"a": "Goethestraße 38, 80336 München"
+},
+{
+"t": "07:40",
+"q": "Paseo hacia el centro",
+"qp": "Paseo hacia el centro",
+"d": "Por Sendlinger Tor y el Oberanger, 15–20 min.",
+"w": "",
+"k": "mov",
+"a": null
+},
+{
+"t": "08:00",
+"q": "Desayuno: <b>Turm Kaffee<\/b>",
+"qp": "Desayuno: Turm Kaffee",
+"d": "Café de la tostadora suiza más antigua (desde 1761) con escuela de baristas. Abre a las 8:00 entre semana. Para comer: Brezn y Butterbrezn, Franzbrötchen, bizcocho y tramezzini. Venden café en grano. Alternativa: Man Versus Machine (Müllerstraße 23, tueste propio, entre semana desde las 8:00), a 10 min del hotel.",
+"w": "Unterer Anger 20",
+"k": "eat",
+"a": "Unterer Anger 20, 80331 München"
+},
+{
+"t": "08:40",
+"q": "Viktualienmarkt por la mañana",
+"qp": "Viktualienmarkt por la mañana",
+"d": "Los puestos van abriendo y el mercado está decorado de Navidad, sin las multitudes de la tarde. Paseo hasta la Dienerstraße.",
+"w": "Viktualienmarkt",
+"k": "xmas",
+"a": "Viktualienmarkt, 80331 München"
+},
+{
+"t": "09:30",
+"q": "<b>Dallmayr<\/b>",
+"qp": "Dallmayr",
+"d": "Tienda de ultramarinos de lujo desde 1700, proveedora de la corte bávara y famosa por su <b>café<\/b> (tueste propio, se vende a granel: el mejor recuerdo cafetero del viaje). Abre a las 9:30; decoración navideña de escaparate impresionante.",
+"w": "Dienerstraße 14–15",
+"k": "shop",
+"a": "Dienerstraße 14, 80331 München"
+},
+{
+"t": "10:00",
+"q": "<b>Manufactum<\/b>",
+"qp": "Manufactum",
+"d": "Almacén de objetos de hogar \"de siempre\": vajilla, textiles, adornos navideños de cristal soplado y madera, de gran calidad.",
+"w": "Dienerstraße 12 (al lado)",
+"k": "shop",
+"a": "Dienerstraße 12, 80331 München"
+},
+{
+"t": "10:35",
+"q": "<b>Frauenkirche<\/b> por dentro",
+"qp": "Frauenkirche por dentro",
+"d": "La catedral de las dos cúpulas, símbolo de Múnich (el free tour la ve por fuera). Buscad el <b>Teufelstritt<\/b>, la huella del diablo en la entrada. Gratis, 8:00–20:00. Opcional: subir a la torre sur (lun–sáb 10–17 h, ≈7,50 €).",
+"w": "Frauenplatz 1 (3 min a pie)",
+"k": "see",
+"a": "Frauenplatz 1, 80331 München"
+},
+{
+"t": "11:00",
+"q": "<b>Glockenspiel<\/b> de la torre del Ayuntamiento",
+"qp": "Glockenspiel de la torre del Ayuntamiento",
+"d": "El carillón con 32 figuras a tamaño real que representan una boda real y el baile de los toneleros. Suena a las 11:00 y dura unos 12 min.",
+"w": "Marienplatz",
+"k": "xmas",
+"a": "Marienplatz, 80331 München"
+},
+{
+"t": "11:20",
+"q": "<b>Galerie Handwerk<\/b>",
+"qp": "Galerie Handwerk",
+"d": "Galería de la Cámara de Artesanos de Múnich. En Adviento monta una exposición-venta navideña (en 2025, \"Christmas rooms\", del 26 nov al 23 dic, 10–18 h) con piezas de artesanos. Comprobad que la de 2026 está abierta.",
+"w": "Max-Joseph-Straße 4 (10 min a pie)",
+"k": "shop",
+"a": "Max-Joseph-Straße 4, 80333 München"
+},
+{
+"t": "11:45",
+"q": "<b>Bayerischer Kunstgewerbeverein<\/b>",
+"qp": "Bayerischer Kunstgewerbeverein",
+"d": "Tienda-galería de la Asociación Bávara de Artesanía: cerámica, vidrio, joyería, tallas de madera y <b>adornos de Navidad hechos a mano<\/b>. Cada año monta su exposición navideña de noviembre a enero. Lun–sáb 10–18 h.",
+"w": "Pacellistraße 6–8 (5 min a pie)",
+"k": "shop",
+"a": "Pacellistraße 6, 80333 München"
+},
+{
+"t": "12:10",
+"q": "<b>Michaelskirche<\/b> y cripta de Luis II",
+"qp": "Michaelskirche y cripta de Luis II",
+"d": "La gran iglesia renacentista de los jesuitas en la calle peatonal. En la cripta de los Wittelsbach está la tumba del rey Luis II, el de Neuschwanstein, que visitasteis ayer (≈3 €; cerrada en domingo). Justo al lado, en el n.º 18, el gran almacén Oberpollinger tiene planta de hogar y decoración, por si os sobran 10 min.",
+"w": "Neuhauser Straße 6 (8 min a pie)",
+"k": "see",
+"a": "Neuhauser Straße 6, 80331 München"
+},
+{
+"t": "12:35",
+"q": "Comida: <b>Hans im Glück Isarpost<\/b>",
+"qp": "Comida: Hans im Glück Isarpost",
+"d": "Hamburguesería en un edificio de ladrillo histórico, a 10 min a pie del hotel.",
+"w": "Sonnenstraße 24–26",
+"k": "eat",
+"a": "Sonnenstraße 24, 80331 München"
+},
+{
+"t": "13:15",
+"q": "Recoger maletas",
+"qp": "Recoger maletas",
+"d": "",
+"w": "Hotel Andra",
+"k": "mov",
+"a": "Goethestraße 38, 80336 München"
+},
+{
+"t": "13:35",
+"q": "<b>S-Bahn al aeropuerto<\/b>",
+"qp": "S-Bahn al aeropuerto",
+"d": "<b>S1 o S8<\/b> desde München Hbf (andenes subterráneos), cada 10 min, ≈40–45 min. Billete sencillo zona M-5 ≈15 € por persona (máquina o app MVV).",
+"w": "Hauptbahnhof (tief)",
+"k": "mov",
+"a": "Bayerstraße 10A, 80335 München"
+},
+{
+"t": "14:20",
+"q": "Aeropuerto de Múnich",
+"qp": "Aeropuerto de Múnich",
+"d": "Mirad la terminal en vuestra tarjeta de embarque. Facturación y control.",
+"w": "Flughafen München, Nordallee 25",
+"k": "mov",
+"a": "Nordallee 25, 85356 München-Flughafen"
+},
+{
+"t": "16:45",
+"q": "Vuelo a Barcelona",
+"qp": "Vuelo a Barcelona",
+"d": "Llegada 18:50.",
+"w": "",
+"k": "mov",
+"a": null
+}
+]
+}
+],
+"shops": [
+{
+"n": "<a href=\"https://kaethe-wohlfahrt.com/en/kaethe-wohlfahrt-at-nuremberg\" target=\"_blank\" rel=\"noopener\">Käthe Wohlfahrt<\/a>",
+"np": "Käthe Wohlfahrt",
+"c": "Núremberg",
+"what": "La tienda de Navidad de referencia en Alemania, abierta todo el año: bolas de cristal, cascanueces, pirámides, colección limitada anual",
+"h": "Lun–sáb 10–18 h",
+"when": "Jue tarde y sáb mañana",
+"a": "Plobenhofstraße 4, 90403 Nürnberg",
+"m": "Plobenhofstraße 4, 90403 Nürnberg"
+},
+{
+"n": "<a href=\"https://www.nuernberg.de/internet/handwerkerhof/\" target=\"_blank\" rel=\"noopener\">Handwerkerhof<\/a>",
+"np": "Handwerkerhof",
+"c": "Núremberg",
+"what": "Talleres artesanos: juguetes de hojalata, figuras de estaño, velas, cerámica, cuero",
+"h": "Tiendas lun–vie hasta 18:30, sáb 10–16",
+"when": "Jue tarde",
+"a": "Am Königstor, 90402 Nürnberg",
+"m": "Am Königstor, 90402 Nürnberg"
+},
+{
+"n": "Butlers Núremberg",
+"np": "Butlers Núremberg",
+"c": "Núremberg",
+"what": "Decoración y hogar con gran sección navideña de temporada",
+"h": "Hasta 20:00",
+"when": "Vie tarde",
+"a": "Kaiserstraße 1–9, 90403 Nürnberg",
+"m": "Kaiserstraße 1–9, 90403 Nürnberg"
+},
+{
+"n": "<a href=\"https://museums.nuernberg.de/city-museum-fembo-house/visitor-services/art-crafts\" target=\"_blank\" rel=\"noopener\">Kunst &amp; Handwerk (Fembo-Haus)<\/a>",
+"np": "Kunst & Handwerk (Fembo-Haus)",
+"c": "Núremberg",
+"what": "Mercado de artesanía de Adviento en una casa renacentista: cerámica, vidrio, madera, textiles",
+"h": "10–18 h, solo unos 10 días a principios de diciembre (fechas 2026 por confirmar)",
+"when": "Sáb mañana",
+"a": "Burgstraße 15, 90403 Nürnberg",
+"m": "Burgstraße 15, 90403 Nürnberg"
+},
+{
+"n": "Søstrene Grene Núremberg",
+"np": "Søstrene Grene Núremberg",
+"c": "Núremberg",
+"what": "Decoración nórdica barata, colección de Navidad de papel, madera y velas",
+"h": "Lun–sáb",
+"when": "Sáb mañana",
+"a": "Breite Gasse 59, 90402 Nürnberg",
+"m": "Breite Gasse 59, 90402 Nürnberg"
+},
+{
+"n": "Christkindlesmarkt (puestos)",
+"np": "Christkindlesmarkt (puestos)",
+"c": "Núremberg",
+"what": "Rauschgoldengel, Zwetschgenmännle, adornos de madera, estrellas de papel",
+"h": "10–21 h",
+"when": "Jue, vie y sáb",
+"a": "Hauptmarkt, 90403 Nürnberg",
+"m": "Hauptmarkt, 90403 Nürnberg"
+},
+{
+"n": "Wicklein / Lebkuchen-Schmidt",
+"np": "Wicklein / Lebkuchen-Schmidt",
+"c": "Núremberg",
+"what": "Latas navideñas de colección (decoran solas)",
+"h": "Wicklein dic: lun–sáb 9:30–20 h",
+"when": "Vie tarde",
+"a": "Hauptmarkt 7 / Plobenhofstraße 6",
+"m": "Hauptmarkt 7"
+},
+{
+"n": "Holz-Leute",
+"np": "Holz-Leute",
+"c": "Múnich",
+"what": "La tienda pequeña más antigua del casco viejo: objetos, juguetes y adornos de madera",
+"h": "Lun–vie 10–19, sáb 10–18",
+"when": "Sáb tarde",
+"a": "Viktualienmarkt 2, 80331 München",
+"m": "Viktualienmarkt 2, 80331 München"
+},
+{
+"n": "<a href=\"https://www.kaethe-wohlfahrt.com/en/kaethe-wohlfahrt-muenchen-en/\" target=\"_blank\" rel=\"noopener\">Käthe Wohlfahrt Múnich<\/a>",
+"np": "Käthe Wohlfahrt Múnich",
+"c": "Múnich",
+"what": "Tienda de Navidad todo el año, dos plantas, con piezas inspiradas en Múnich",
+"h": "Lun–sáb 10–18 h",
+"when": "Sáb tarde",
+"a": "Petersplatz 9, 80331 München",
+"m": "Petersplatz 9, 80331 München"
+},
+{
+"n": "Ludwig Beck",
+"np": "Ludwig Beck",
+"c": "Múnich",
+"what": "Gran almacén con escaparates de Navidad famosos y sección de hogar y adornos",
+"h": "Lun–sáb 10–20 h",
+"when": "Sáb, al acabar el free tour",
+"a": "Marienplatz 11, 80331 München",
+"m": "Marienplatz 11, 80331 München"
+},
+{
+"n": "Weihnachtsdorf Residenz",
+"np": "Weihnachtsdorf Residenz",
+"c": "Múnich",
+"what": "Artesanía navideña en casitas de cuento",
+"h": "11–21 h",
+"when": "Sáb noche",
+"a": "Residenzstraße 1, 80333 München",
+"m": "Residenzstraße 1, 80333 München"
+},
+{
+"n": "Chinesischer Turm (mercado)",
+"np": "Chinesischer Turm (mercado)",
+"c": "Múnich",
+"what": "Artesanía local en un mercado pequeño del Englischer Garten",
+"h": "Mié–dom",
+"when": "Dom tarde",
+"a": "Englischer Garten 3, 80538 München",
+"m": "Englischer Garten 3, 80538 München"
+},
+{
+"n": "Tollwood",
+"np": "Tollwood",
+"c": "Múnich",
+"what": "Bazar de artesanía y comercio justo: cerámica, textiles, lámparas, adornos originales",
+"h": "Fin de semana desde 11 h",
+"when": "Dom noche",
+"a": "Theresienwiese, 80336 München",
+"m": "Theresienwiese, 80336 München"
+},
+{
+"n": "Kripperlmarkt",
+"np": "Kripperlmarkt",
+"c": "Múnich",
+"what": "El mayor mercado de belenes de Alemania: figuras talladas, casitas, accesorios",
+"h": "Como el Christkindlmarkt",
+"when": "Dom tarde y lun noche",
+"a": "Rindermarkt / Neuhauser Str., 80331 München",
+"m": "Rindermarkt"
+},
+{
+"n": "Butlers + Søstrene Grene (Stachus Passagen)",
+"np": "Butlers + Søstrene Grene (Stachus Passagen)",
+"c": "Múnich",
+"what": "Las dos cadenas de decoración, en la galería subterránea de Karlsplatz",
+"h": "Lun–sáb",
+"when": "Lun noche (o mar)",
+"a": "Karlsplatz 9, 80335 München",
+"m": "Karlsplatz 9, 80335 München"
+},
+{
+"n": "Max Krug",
+"np": "Max Krug",
+"c": "Múnich",
+"what": "Relojes de cuco, cascanueces, cajas de música, jarras y figuras bávaras",
+"h": "Lun–sáb 9:30–20 h",
+"when": "Lun noche",
+"a": "Neuhauser Straße 2, 80331 München",
+"m": "Neuhauser Straße 2, 80331 München"
+},
+{
+"n": "Dallmayr",
+"np": "Dallmayr",
+"c": "Múnich",
+"what": "Ultramarinos histórico con escaparates navideños y café propio",
+"h": "Lun–sáb",
+"when": "Mar mañana",
+"a": "Dienerstraße 14–15, 80331 München",
+"m": "Dienerstraße 14–15, 80331 München"
+},
+{
+"n": "Manufactum",
+"np": "Manufactum",
+"c": "Múnich",
+"what": "Hogar clásico de calidad y adornos de cristal y madera",
+"h": "Lun–sáb",
+"when": "Mar mañana",
+"a": "Dienerstraße 12, 80331 München",
+"m": "Dienerstraße 12, 80331 München"
+},
+{
+"n": "Galerie Handwerk",
+"np": "Galerie Handwerk",
+"c": "Múnich",
+"what": "Exposición-venta navideña de artesanos en Adviento",
+"h": "10–18 h (confirmar 2026)",
+"when": "Mar mañana",
+"a": "Max-Joseph-Straße 4, 80333 München",
+"m": "Max-Joseph-Straße 4, 80333 München"
+},
+{
+"n": "Bayerischer Kunstgewerbeverein",
+"np": "Bayerischer Kunstgewerbeverein",
+"c": "Múnich",
+"what": "Artesanía bávara y adornos de Navidad hechos a mano; exposición navideña nov–ene",
+"h": "Lun–sáb 10–18 h",
+"when": "Mar mañana",
+"a": "Pacellistraße 6–8, 80333 München",
+"m": "Pacellistraße 6–8, 80333 München"
+},
+{
+"n": "Oberpollinger",
+"np": "Oberpollinger",
+"c": "Múnich",
+"what": "Gran almacén con planta de hogar y decoración",
+"h": "Lun–sáb",
+"when": "Mar mañana",
+"a": "Neuhauser Straße 18, 80331 München",
+"m": "Neuhauser Straße 18, 80331 München"
+},
+{
+"n": "Butlers Tal",
+"np": "Butlers Tal",
+"c": "Múnich",
+"what": "Decoración y hogar, sección navideña",
+"h": "Lun–sáb",
+"when": "Alternativa si sobra tiempo",
+"a": "Tal 26, 80331 München",
+"m": "Tal 26, 80331 München"
+}
+],
+"shopsNote": [
+"Consejo: los adornos de cristal viajan mejor en el equipaje de mano, envueltos en la ropa. Si compráis mucho, preguntad en tienda por el envío internacional."
+],
+"cafes": [
+{
+"n": "Der Bäcker Feihl",
+"c": "Núremberg",
+"what": "Panadería artesana con café de especialidad, abre a las 5:00 (lun–sáb)",
+"when": "Vie y sáb desayuno",
+"a": "Nürnberg Hbf, Mittelhalle",
+"m": "Bahnhofsplatz 9, 90443 Nürnberg"
+},
+{
+"n": "Rösttrommel",
+"c": "Núremberg",
+"what": "Tostador de especialidad con barra en el casco antiguo",
+"when": "Sáb 08:45",
+"a": "Äußere Laufer Gasse 34, 90403 Nürnberg",
+"m": "Äußere Laufer Gasse 34, 90403 Nürnberg"
+},
+{
+"n": "Machhörndl Kaffee",
+"c": "Núremberg",
+"what": "De los mejor valorados de la ciudad, tueste propio (lun–sáb desde las 10:00)",
+"when": "Alternativa vie tarde (cerca de San Lorenzo)",
+"a": "Brunnengasse 7–9, 90402 Nürnberg",
+"m": "Brunnengasse 7–9, 90402 Nürnberg"
+},
+{
+"n": "Wicklein (café)",
+"c": "Núremberg",
+"what": "No es de especialidad, pero café + Lebkuchen recién hecho en el Hauptmarkt",
+"when": "Sáb 09:30",
+"a": "Hauptmarkt 7, 90403 Nürnberg",
+"m": "Hauptmarkt 7, 90403 Nürnberg"
+},
+{
+"n": "Vits der Kaffee",
+"c": "Múnich",
+"what": "El pionero de Múnich (tuesta desde 2007). Lun–vie 10–19, sáb 10–18, <b>domingo cerrado<\/b>",
+"when": "Sáb 15:15",
+"a": "Rumfordstraße 49, 80469 München",
+"m": "Rumfordstraße 49, 80469 München"
+},
+{
+"n": "Sweet Spot Kaffee",
+"c": "Múnich",
+"what": "Especialidad junto al Viktualienmarkt",
+"when": "Alternativa sáb 15:15",
+"a": "Heiliggeiststraße 1, 80331 München",
+"m": "Heiliggeiststraße 1, 80331 München"
+},
+{
+"n": "Turm Kaffee",
+"c": "Múnich",
+"what": "Tostadora suiza desde 1761, con escuela de baristas; abre a las 8:00 entre semana y tiene Brezn y bollería",
+"when": "Mar 08:00 (desayuno)",
+"a": "Unterer Anger 20, 80331 München",
+"m": "Unterer Anger 20, 80331 München"
+},
+{
+"n": "Man Versus Machine",
+"c": "Múnich",
+"what": "Especialidad con tueste propio, a 10 min del hotel; según su web, entre semana desde las 8:00",
+"when": "Alternativa mar desayuno",
+"a": "Müllerstraße 23, 80469 München",
+"m": "Müllerstraße 23, 80469 München"
+},
+{
+"n": "Dallmayr",
+"c": "Múnich",
+"what": "Café histórico de la casa, ideal para comprar en grano como recuerdo",
+"when": "Mar 09:30",
+"a": "Dienerstraße 14–15, 80331 München",
+"m": "Dienerstraße 14–15, 80331 München"
+}
+],
+"cafesPre": [
+"Casi ninguna abre antes de las 8:00–9:00 y varias cierran el domingo, así que las he puesto en huecos de media mañana. Mirad el horario del día en Google Maps antes de ir. Un espresso cuesta ≈3–4 € y un flat white ≈4,50–5 €."
+],
+"foods": [
+{
+"n": "Der Bäcker Feihl",
+"c": "Núremberg",
+"what": "Desayuno: panadería + café de especialidad (lun–sáb desde 5:00)",
+"p": "5–9 €",
+"when": "Vie y sáb desayuno",
+"a": "Nürnberg Hbf, Mittelhalle",
+"m": "Bahnhofsplatz 9, 90443 Nürnberg"
+},
+{
+"n": "Der Beck",
+"c": "Núremberg",
+"what": "Desayuno: panadería de Núremberg (todos los días 5:00–20:00)",
+"p": "5–8 €",
+"when": "Alternativa vie y sáb",
+"a": "Nürnberg Hbf, Markthalle",
+"m": "Bahnhofsplatz 9, 90443 Nürnberg"
+},
+{
+"n": "Peter Pane",
+"c": "Núremberg",
+"what": "Cadena de burgers, mesa",
+"p": "18–25 €",
+"when": "Jue cena",
+"a": "Königstraße 17, 90402 Nürnberg",
+"m": "Königstraße 17, 90402 Nürnberg"
+},
+{
+"n": "Drei im Weggla",
+"c": "Núremberg",
+"what": "Tres Bratwurst de Núremberg en panecillo, en el mercado",
+"p": "≈4–5 €",
+"when": "Vie comida",
+"a": "Hauptmarkt, 90403 Nürnberg",
+"m": "Hauptmarkt, 90403 Nürnberg"
+},
+{
+"n": "Hans im Glück Altstadt",
+"c": "Núremberg",
+"what": "Cadena de burgers, mesa",
+"p": "18–25 €",
+"when": "Vie cena",
+"a": "Königstraße 74, 90402 Nürnberg",
+"m": "Königstraße 74, 90402 Nürnberg"
+},
+{
+"n": "Guerilla Gröstl",
+"c": "Núremberg",
+"what": "Burger casera pequeña, cerca de la estación",
+"p": "15–20 €",
+"when": "Alternativa",
+"a": "Lorenzer Straße 23, 90402 Nürnberg",
+"m": "Lorenzer Straße 23, 90402 Nürnberg"
+},
+{
+"n": "Hempels Burger",
+"c": "Núremberg",
+"what": "Autoservicio, carne de comercio justo",
+"p": "13–18 €",
+"when": "Alternativa (10 min del hotel)",
+"a": "Gostenhofer Hauptstraße 58, 90443 Nürnberg",
+"m": "Gostenhofer Hauptstraße 58, 90443 Nürnberg"
+},
+{
+"n": "Hans im Glück Tal",
+"c": "Múnich",
+"what": "Burgers, abierto hasta medianoche",
+"p": "18–25 €",
+"when": "Sáb cena",
+"a": "Tal 10, 80331 München",
+"m": "Tal 10, 80331 München"
+},
+{
+"n": "Höflinger",
+"c": "Múnich",
+"what": "Desayuno: panadería abierta desde las 4:30 todos los días",
+"p": "5–8 €",
+"when": "Dom (y lun) desayuno",
+"a": "München Hbf, frente a las vías 23/24",
+"m": "Bayerstraße 10A, 80335 München"
+},
+{
+"n": "Hans im Glück Türkenstraße",
+"c": "Múnich",
+"what": "Burgers de camino al Englischer Garten",
+"p": "18–25 €",
+"when": "Dom comida",
+"a": "Türkenstraße 79, 80799 München",
+"m": "Türkenstraße 79, 80799 München"
+},
+{
+"n": "Tollwood",
+"c": "Múnich",
+"what": "Puestos de comida de muchos países",
+"p": "10–15 €",
+"when": "Dom cena",
+"a": "Theresienwiese, 80336 München",
+"m": "Theresienwiese, 80336 München"
+},
+{
+"n": "Rischart",
+"c": "Múnich",
+"what": "Desayuno y bocadillo: panadería tradicional muniquesa (desde 6:00)",
+"p": "5–8 € (+5–8 € bocadillo)",
+"when": "Lun desayuno",
+"a": "München Hbf, planta subterránea",
+"m": "Bayerstraße 10A, 80335 München"
+},
+{
+"n": "Hans im Glück Isarpost",
+"c": "Múnich",
+"what": "Burgers en edificio de ladrillo histórico",
+"p": "18–25 €",
+"when": "Mar comida",
+"a": "Sonnenstraße 24–26, 80331 München",
+"m": "Sonnenstraße 24–26, 80331 München"
+},
+{
+"n": "Hans im Glück Goetheplatz",
+"c": "Múnich",
+"what": "Burgers a 5 min del hotel",
+"p": "18–25 €",
+"when": "Lun cena",
+"a": "Goetheplatz 2, 80337 München",
+"m": "Goetheplatz 2, 80337 München"
+}
+],
+"foodsPre": [
+"La base son hamburgueserías céntricas y, para comer de pie, las salchichas de los mercados. Calculad ≈18–25 € por persona en hamburguesería (burger + patatas + bebida) y ≈5 € por un bocadillo de salchicha."
+],
+"foodsPost": [
+"Si os cansáis de Hans im Glück, en Múnich tenéis <b>Ruff's Burger<\/b> (100 % ternera bávara) en Schwabing, algo apartado (Occamstraße 4).",
+"Merienda navideña obligatoria en los mercados: <b>Glühwein<\/b> (≈4,50–6 € + depósito de la taza), <b>Lebkuchen<\/b>, almendras garrapiñadas (<i>gebrannte Mandeln<\/i>) y <b>Schneeballen<\/b> o pan de frutas (<i>Früchtebrot<\/i>)."
+],
+"budget": [
+{
+"n": "Free tour Núremberg",
+"cat": "Tours",
+"v": "≈10",
+"notes": "Propina"
+},
+{
+"n": "Free tour Múnich",
+"cat": "Tours",
+"v": "≈10",
+"notes": "Propina"
+},
+{
+"n": "<a href=\"https://www.civitatis.com/es/munich/excursion-castillo-neuschwanstein/\" target=\"_blank\" rel=\"noopener\">Excursión Neuschwanstein + Linderhof<\/a>",
+"cat": "Tours",
+"v": "≈75",
+"notes": "Precio Civitatis (ya reservada)"
+},
+{
+"n": "Entradas Neuschwanstein + Linderhof",
+"cat": "Entradas",
+"v": "38",
+"notes": "Combinada, <b>en efectivo al guía<\/b>"
+},
+{
+"n": "Dokuzentrum Núremberg",
+"cat": "Entradas",
+"v": "≈7,50",
+"notes": "Precio previo a la reapertura; puede variar"
+},
+{
+"n": "Kaiserburg (entrada completa)",
+"cat": "Entradas",
+"v": "≈10",
+"notes": ""
+},
+{
+"n": "Memorium Sala 600",
+"cat": "Entradas",
+"v": "≈7,50",
+"notes": ""
+},
+{
+"n": "Memorial de Dachau",
+"cat": "Entradas",
+"v": "0",
+"notes": "Gratis (audioguía de Dachau opcional, de pago)"
+},
+{
+"n": "U2 aeropuerto → hotel (Núremberg)",
+"cat": "Transporte",
+"v": "3,90",
+"notes": ""
+},
+{
+"n": "TagesTicket Núremberg (viernes)",
+"cat": "Transporte",
+"v": "≈8–9",
+"notes": ""
+},
+{
+"n": "Bayern-Ticket Núremberg → Múnich (RE1)",
+"cat": "Transporte",
+"v": "22",
+"notes": "44 € los dos, ya comprado. Ese sábado cubre también el transporte de Múnich"
+},
+{
+"n": "Tageskarte M-1 domingo (Dachau)",
+"cat": "Transporte",
+"v": "≈11",
+"notes": "Tageskarte de grupo más barata para 2"
+},
+{
+"n": "Metro martes + S-Bahn al aeropuerto",
+"cat": "Transporte",
+"v": "≈19",
+"notes": "4 + 15"
+},
+{
+"n": "Alter Peter, belenes del Nationalmuseum, cripta de Luis II, Postkutsche",
+"cat": "Entradas",
+"v": "≈13",
+"notes": "5 + 1 (domingo) + 3 + 4. Torre de la Frauenkirche o Spielzeugmuseum, aparte (≈7,50 cada uno)"
+},
+{
+"n": "Comidas, cenas, cafés y Glühwein (5,5 días)",
+"cat": "Comida",
+"v": "≈245",
+"notes": "≈45 €/día"
+},
+{
+"n": "<b>Total<\/b>",
+"cat": "",
+"v": "<b>≈480–510<\/b>",
+"notes": ""
+}
+],
+"budgetPre": [
+"<b>≈ 480–510 € por persona<\/b> sin vuelos, hoteles ni compras. Precios orientativos de 2026; las propinas de los free tours son voluntarias."
+],
+"budgetPost": [
+"Dónde ahorrar: comer en los puestos de los mercados (5–8 €) en vez de hamburguesería baja el total unos 60 €; y el billete de grupo de Múnich sale más barato para dos."
+],
+"keys": [
+"<b>El domingo 6 las tiendas cierran en Alemania<\/b> (Käthe Wohlfahrt incluida). Los mercados navideños, Dachau y museos sí abren. Por eso las compras van el jueves, viernes, sábado, lunes noche y martes.",
+"<b>Obras en el tren Núremberg–Múnich:<\/b> la línea de alta velocidad está cortada del 30 oct al 12 dic 2026 y los ICE van desviados, unos 30 min más lentos (≈1 h 40 min en vez de 1 h 05). Vuestro billete ya está comprado: regional RE1 del sábado 5, 12:08 → 13:48, con Bayern-Ticket. <a href=\"https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/DB-InfraGO-modernisiert-Schnellfahrstrecke-zwischen-Nuernberg-und-Ingolstadt-14064532\" target=\"_blank\" rel=\"noopener\">Aviso DB<\/a>",
+"<b>Excursión Neuschwanstein:<\/b> las entradas a los castillos NO están incluidas y se pagan <b>en efectivo al guía<\/b> (24 € Neuschwanstein + 14 € Linderhof, o 38 € combinada). Llevad efectivo. En invierno no hay bus de subida al castillo (se sube andando 1,5 km) y las fuentes de Linderhof están tapadas.",
+"<b>Horas de luz:<\/b> amanece hacia las 7:55 y anochece hacia las 16:20. Las primeras horas (6:00–8:00) son de noche: las uso para desayunar, desplazarse y fotos del casco antiguo iluminado y vacío.",
+"<b>Ropa:<\/b> temperaturas de -2 a 5 °C. Calzado cómodo e impermeable: Dachau, el recinto nazi y Neuschwanstein son mucho caminar al aire libre.",
+"<b>Glühwein:<\/b> se paga un depósito por la taza (Pfand). Si os la quedáis de recuerdo, es vuestra; si la devolvéis, os reembolsan el depósito.",
+"<b>Apps útiles:<\/b> DB Navigator (trenes), VGN (Núremberg), MVV/MVGO (Múnich). Comprad billetes ANTES de subir: no se venden a bordo del metro y se multa sin billete."
+],
+"links": [
+"Trenes (ICE Núremberg–Múnich): <a href=\"https://www.bahn.de\" target=\"_blank\" rel=\"noopener\">bahn.de<\/a> · <a href=\"https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/DB-InfraGO-modernisiert-Schnellfahrstrecke-zwischen-Nuernberg-und-Ingolstadt-14064532\" target=\"_blank\" rel=\"noopener\">Aviso de las obras 30 oct–12 dic<\/a>",
+"Transporte Núremberg: <a href=\"https://www.vgn.de/en/getting-around/nuernberg-airport/\" target=\"_blank\" rel=\"noopener\">VGN<\/a> · Transporte Múnich: <a href=\"https://www.mvv-muenchen.de\" target=\"_blank\" rel=\"noopener\">MVV<\/a>",
+"Tours reservados: <a href=\"https://www.civitatis.com/es/nuremberg/free-tour-nuremberg/\" target=\"_blank\" rel=\"noopener\">Free tour Núremberg<\/a> · <a href=\"https://www.civitatis.com/es/munich/free-tour-munich/\" target=\"_blank\" rel=\"noopener\">Free tour Múnich<\/a> · <a href=\"https://www.civitatis.com/es/munich/excursion-castillo-neuschwanstein/\" target=\"_blank\" rel=\"noopener\">Excursión Neuschwanstein<\/a>",
+"<a href=\"https://www.nuernberg.de/internet/stadtportal/christkindlesmarkt.html\" target=\"_blank\" rel=\"noopener\">Christkindlesmarkt Núremberg<\/a> · <a href=\"https://www.muenchen.de/int/en/events/christmas-market/kripperlmarkt.html\" target=\"_blank\" rel=\"noopener\">Christkindlmarkt Múnich<\/a> · <a href=\"https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/weihnachtsmarkt-am-chinesischen-turm\" target=\"_blank\" rel=\"noopener\">Mercado del Chinesischer Turm<\/a> · <a href=\"https://www.muenchen.travel/pois/maerkte-feste/tollwood-winterfestival\" target=\"_blank\" rel=\"noopener\">Tollwood<\/a>",
+"<a href=\"https://www.nuernberg.de/presse/mitteilungen/pm_28419.html\" target=\"_blank\" rel=\"noopener\">Dokuzentrum Núremberg (reapertura)<\/a> · <a href=\"https://www.memorium-nuernberg.de\" target=\"_blank\" rel=\"noopener\">Memorium Sala 600<\/a> · <a href=\"https://www.kaiserburg-nuernberg.de\" target=\"_blank\" rel=\"noopener\">Kaiserburg<\/a> · <a href=\"https://www.kz-gedenkstaette-dachau.de\" target=\"_blank\" rel=\"noopener\">Memorial de Dachau<\/a>",
+"<a href=\"https://neuschwanstein.de/englisch/tourist/admiss.htm\" target=\"_blank\" rel=\"noopener\">Neuschwanstein – precios oficiales<\/a> · <a href=\"https://www.hohenschwangau.de\" target=\"_blank\" rel=\"noopener\">Ticket Center Hohenschwangau<\/a>",
+"Tiendas: <a href=\"https://kaethe-wohlfahrt.com/en/kaethe-wohlfahrt-at-nuremberg\" target=\"_blank\" rel=\"noopener\">Käthe Wohlfahrt Núremberg<\/a> · <a href=\"https://www.nuernberg.de/internet/handwerkerhof/oeffnungszeitenkontakte.html\" target=\"_blank\" rel=\"noopener\">Handwerkerhof<\/a> · <a href=\"https://museums.nuernberg.de/city-museum-fembo-house/visitor-services/art-crafts\" target=\"_blank\" rel=\"noopener\">Kunst &amp; Handwerk Fembo-Haus<\/a> · <a href=\"http://www.kunsthandwerk-bkv.de\" target=\"_blank\" rel=\"noopener\">Bayerischer Kunstgewerbeverein<\/a>",
+"Panaderías de las estaciones (horarios): <a href=\"https://www.bahnhof.de/nuernberg-hbf/einkaufen-und-essen?kategorie=essen\" target=\"_blank\" rel=\"noopener\">Nürnberg Hbf<\/a> · <a href=\"https://www.bahnhof.de/muenchen-hbf/einkaufen-und-essen?kategorie=essen\" target=\"_blank\" rel=\"noopener\">München Hbf<\/a>",
+"NOTE:Horarios y precios consultados en noviembre 2026; revisad los de mercados y museos la semana antes de salir."
+],
+"must": [
+{
+"h": "Núremberg: incluido",
+"items": [
+"Hauptmarkt con el Christkindlesmarkt, la Frauenkirche (y su reloj Männleinlaufen) y la fuente Schöner Brunnen",
+"Kaiserburg con el Pozo Profundo y la torre Sinwell",
+"Casa de Durero (por fuera, en el free tour) y la plaza Tiergärtnertor",
+"Iglesia de San Lorenzo, calle Weißgerbergasse, Henkersteg, Weinstadel y Kettensteg",
+"Handwerkerhof",
+"Recinto de los Congresos nazis, Dokuzentrum y Memorium Sala 600"
+]
+},
+{
+"h": "Núremberg: fuera por tiempo",
+"items": [
+"Germanisches Nationalmuseum, el mayor museo de historia cultural alemán (necesita medio día)",
+"Felsengänge (bodegas excavadas en la roca bajo la ciudad, solo con visita guiada)"
+]
+},
+{
+"h": "Múnich: incluido",
+"items": [
+"Marienplatz, Ayuntamiento Nuevo y Glockenspiel (de día y el nocturno)",
+"Frauenkirche por dentro, Alter Peter con subida a la torre y Asamkirche",
+"Viktualienmarkt, Hofbräuhaus (con el free tour) y el Weihnachtsdorf de la Residenz",
+"Englischer Garten, la ola del Eisbach y la Maximilianstraße",
+"Michaelskirche con la tumba de Luis II, Karlstor y Sendlinger Tor",
+"Bayerisches Nationalmuseum (belenes), Dachau, Neuschwanstein y Linderhof"
+]
+},
+{
+"h": "Múnich: fuera por tiempo",
+"items": [
+"Palacio de Nymphenburg, la residencia de verano de los Wittelsbach",
+"BMW Welt y el parque olímpico (la torre olímpica está cerrada por obras hasta octubre de 2027)",
+"Deutsches Museum y las Pinakotheken (museos para medio día cada uno)",
+"Museo de la Residenz por dentro (solo vais a su mercado del patio)",
+"Odeonsplatz, Feldherrnhalle y Königsplatz: quitados a petición vuestra"
+]
+}
+],
+"checks": [
+{
+"t": "Billete Núremberg–Múnich comprado: Bayern-Ticket para 2, RE1 del sábado 5 a las 12:08",
+"pre": true
+},
+{
+"t": "Revisar en los bonos de Civitatis el punto de encuentro y la hora exacta de los dos free tours y de la excursión del lunes",
+"pre": false
+},
+{
+"t": "Sacar efectivo para las entradas de Neuschwanstein y Linderhof (38 € por persona) y para los puestos de los mercados",
+"pre": false
+},
+{
+"t": "Confirmar con el Hotel Andra que guarda las maletas el martes 8 hasta las 13:15",
+"pre": false
+},
+{
+"t": "Mirar las fechas 2026 de Kunst &amp; Handwerk (Fembo-Haus) y de la exposición de Navidad de la Galerie Handwerk",
+"pre": false
+},
+{
+"t": "Comprobar la web del Memorium (Sala 600) por si cierra la sala por algún acto el viernes 4",
+"pre": false
+},
+{
+"t": "Instalar las apps DB Navigator, VGN y MVV y guardar billetes y bonos sin conexión",
+"pre": false
+},
+{
+"t": "Llevar batería externa: con el frío el móvil dura menos",
+"pre": false
+},
+{
+"t": "Ropa por capas, guantes, gorro y calzado impermeable con buena suela",
+"pre": false
+},
+{
+"t": "Revisar la semana antes los horarios de tiendas y mercados por si hay cambios de temporada",
+"pre": false
+}
+]
+}</script>
+<script>
+(function(){
+const D = JSON.parse(document.getElementById('data').textContent);
+const KIND = {xmas:'Navidad',shop:'Tienda',cafe:'Café',eat:'Comer',hist:'Historia',see:'Visita',mov:'Traslado'};
+const FILTERS = [['all','Todo'],['xmas','Navidad'],['shop','Tiendas'],['food','Café y comida'],['see','Visitas'],['hist','Historia']];
+const TABS = D.days.map(d=>({id:d.id,label:d.short.split(' ')[0],sub:d.short.split(' ')[1]+' dic'}))
+  .concat([{id:'tiendas',label:'Tiendas',sub:'decoración'},{id:'comer',label:'Comer',sub:'y cafés'},{id:'info',label:'Info',sub:'claves'}]);
+const store = {
+  get(k,def){try{const v=localStorage.getItem('bav26:'+k);return v?JSON.parse(v):def}catch(e){return def}},
+  set(k,v){try{localStorage.setItem('bav26:'+k,JSON.stringify(v))}catch(e){}}
+};
+let done = store.get('done',{});
+let checks = store.get('checks',{});
+let filter = 'all';
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip = s => String(s).replace(/<[^>]+>/g,'');
+const mapUrl = (q) => 'https://maps.apple.com/?q='+encodeURIComponent(q);
+const gmapUrl = (q) => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const mins = t => { const m = String(t).replace('≈','').match(/(\d{1,2}):(\d{2})/); return m ? (+m[1])*60+(+m[2]) : null; };
+
+// Hora de Alemania
+function berlinNow(){
+  const p = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+  const g = t => p.find(x=>x.type===t).value;
+  return {iso:`${g('year')}-${g('month')}-${g('day')}`, m:(+g('hour'))*60+(+g('minute'))};
+}
+const NOW = berlinNow();
+const todayDay = D.days.find(d=>d.iso===NOW.iso);
+
+function status(){
+  const el = document.getElementById('status');
+  const start = new Date('2026-12-03T00:00:00'), end = new Date('2026-12-08T23:59:00');
+  const today = new Date(NOW.iso+'T00:00:00');
+  let html='';
+  if(todayDay){
+    const i = D.days.indexOf(todayDay)+1;
+    html += `<span class="pill gold"><span class="dot"></span>Hoy: día ${i} · ${esc(todayDay.title)}</span>`;
+  } else if(today < start){
+    const n = Math.round((start-today)/86400000);
+    html += `<span class="pill gold"><span class="dot"></span>Faltan ${n} ${n===1?'día':'días'}</span>`;
+  } else if(today > end){
+    html += `<span class="pill">Viaje terminado</span>`;
+  }
+  html += `<span class="pill">Vuelo ida 13:15 BCN → 15:20 NUE</span><a class="pill" href="#sab" style="text-decoration:none">Tren sáb 12:08 · andén 5</a><span class="pill">Vuelta 16:45 MUC → 18:50 BCN</span>`;
+  el.innerHTML = html;
+}
+
+function renderTabs(cur){
+  document.getElementById('tabs').innerHTML = TABS.map(t=>
+    `<a class="tab${todayDay&&todayDay.id===t.id?' today':''}" href="#${t.id}" ${t.id===cur?'aria-current="page"':''}>${esc(t.label)}<small>${esc(t.sub)}</small></a>`).join('');
+  const a = document.querySelector('.tab[aria-current="page"]');
+  if(a && a.scrollIntoView) a.scrollIntoView({inline:'center',block:'nearest'});
+}
+
+function kindMatch(k){
+  if(filter==='all') return true;
+  if(filter==='food') return k==='cafe'||k==='eat';
+  return k===filter;
+}
+
+function nowIndex(day){
+  if(!todayDay || todayDay.id!==day.id) return {cur:-1,next:-1};
+  let cur=-1;
+  day.stops.forEach((s,i)=>{const m=mins(s.t); if(m!==null && m<=NOW.m) cur=i;});
+  let next = cur+1 < day.stops.length ? cur+1 : -1;
+  return {cur,next};
+}
+
+function stopHTML(day,s,i,ni){
+  const id = day.id+'-'+i;
+  const isDone = !!done[id];
+  const cls = ['stop','k-'+s.k];
+  if(isDone) cls.push('isdone');
+  if(ni.cur===i) cls.push('now'); else if(ni.next===i) cls.push('next'); else if(ni.cur>=0 && i<ni.cur) cls.push('past');
+  const badge = ni.cur===i?'<span class="badge">Ahora</span>':(ni.next===i?'<span class="badge">Siguiente</span>':'');
+  const prev = strip(s.d);
+  const body = [];
+  if(s.d) body.push(`<div>${s.d}</div>`);
+  if(s.w) body.push(`<div><div class="lbl">Cómo llegar / dónde</div>${s.w}</div>`);
+  if(s.a) body.push(`<div class="addr"><a class="btn" href="${mapUrl(s.a)}" target="_blank" rel="noopener">Abrir en Mapas</a><a class="btn ghost" href="${gmapUrl(s.a)}" target="_blank" rel="noopener">Google Maps</a><button class="btn ghost" type="button" data-copy="${esc(s.a)}">Copiar dirección</button><span class="txt">${esc(s.a)}</span></div>`);
+  return `<li class="${cls.join(' ')}" id="s-${id}" data-k="${s.k}">
+    <div class="stripe"></div>
+    <div class="inner">
+      <div class="head">
+        <div class="time">${esc(s.t)}</div>
+        <button class="ttl" type="button" aria-expanded="false" aria-controls="b-${id}">
+          <span class="q">${s.q}${badge}</span>
+          ${prev?`<span class="prev">${esc(prev)}</span>`:''}
+          <span class="tag">${KIND[s.k]}</span>
+        </button>
+        <input class="done" type="checkbox" id="d-${id}" data-done="${id}" ${isDone?'checked':''} aria-label="Marcar como hecho: ${esc(s.qp)}">
+      </div>
+      <div class="body" id="b-${id}">${body.join('')}</div>
+    </div>
+  </li>`;
+}
+
+function renderDay(day){
+  const ni = nowIndex(day);
+  let html = `<div class="dayhead"><div class="meta">${esc(day.date)} · ${esc(day.city)}</div><h2>${esc(day.title)}</h2>${day.intro?`<p class="intro">${day.intro}</p>`:''}</div>`;
+  if(ni.cur>=0 || ni.next>=0){
+    const c = day.stops[ni.cur], n = day.stops[ni.next];
+    html += `<div class="nowcard">
+      ${c?`<div><div class="lbl">Ahora</div><div class="row"><span class="big">${esc(strip(c.q))}</span><span>${esc(c.t)}</span></div></div>`:''}
+      ${n?`<div><div class="lbl">Siguiente</div><div class="row"><span class="big">${esc(strip(n.q))}</span><span>${esc(n.t)}</span></div>${n.a?`<div style="margin-top:6px"><a class="btn" href="${mapUrl(n.a)}" target="_blank" rel="noopener">Ir en Mapas</a></div>`:''}</div>`:''}
+    </div>`;
+  }
+  html += `<div class="filters" role="group" aria-label="Filtrar paradas">${FILTERS.map(([k,l])=>`<button type="button" class="chip" data-filter="${k}" aria-pressed="${filter===k}">${l}</button>`).join('')}</div>`;
+  const items = day.stops.map((s,i)=>kindMatch(s.k)?stopHTML(day,s,i,ni):'').join('');
+  html += `<ol class="tl">${items || '<li class="empty">Nada de este tipo hoy.</li>'}</ol>`;
+  if(day.notes.length) html += `<div class="notes">${day.notes.map(n=>`<div class="note">${n}</div>`).join('')}</div>`;
+  return html;
+}
+
+function cardHTML(title,sub,rows,maddr,label){
+  return `<div class="card"><h3>${title}</h3>${sub?`<div class="sub">${sub}</div>`:''}${rows.map(([k,v])=>v?`<div class="kv"><span>${k}:</span> ${v}</div>`:'').join('')}
+    <div class="addr"><a class="btn" href="${mapUrl(label+', '+maddr)}" target="_blank" rel="noopener">Abrir en Mapas</a><button class="btn ghost" type="button" data-copy="${esc(maddr)}">Copiar dirección</button></div></div>`;
+}
+
+let cityF = 'all';
+function cityChips(){
+  return `<div class="filters" role="group" aria-label="Filtrar por ciudad">${[['all','Las dos'],['Núremberg','Núremberg'],['Múnich','Múnich']].map(([k,l])=>`<button type="button" class="chip" data-city="${k}" aria-pressed="${cityF===k}">${l}</button>`).join('')}</div>`;
+}
+const cityOk = c => cityF==='all' || c===cityF;
+
+function renderShops(){
+  let h = `<div class="dayhead"><div class="meta">Navidad y hogar</div><h2>Tiendas de decoración</h2><p class="intro">Todas están metidas en el itinerario. <b>El domingo 6 cierra todo</b> salvo los mercados.</p></div>${cityChips()}`;
+  h += `<div class="cards">${D.shops.filter(s=>cityOk(s.c)).map(s=>cardHTML(s.n, s.c, [['Qué tiene',s.what],['Horario',esc(s.h)],['Cuándo',esc(s.when)],['Dirección',esc(s.a)]], s.m, s.np)).join('')}</div>`;
+  if(D.shopsNote.length) h += `<div class="notes">${D.shopsNote.map(n=>`<div class="note">${n}</div>`).join('')}</div>`;
+  return h;
+}
+function renderFood(){
+  let h = `<div class="dayhead"><div class="meta">Barato y rápido</div><h2>Cafés y comidas</h2></div>${cityChips()}`;
+  h += `<section class="sect"><h2>Café de especialidad</h2>${D.cafesPre.map(p=>`<p>${p}</p>`).join('')}<div class="cards">${D.cafes.filter(s=>cityOk(s.c)).map(s=>cardHTML(esc(s.n), s.c, [['Por qué',s.what],['Cuándo',esc(s.when)],['Dirección',esc(s.a)]], s.m, s.n)).join('')}</div></section>`;
+  h += `<section class="sect"><h2>Desayunos, comidas y cenas</h2>${D.foodsPre.map(p=>`<p>${p}</p>`).join('')}<div class="cards">${D.foods.filter(s=>cityOk(s.c)).map(s=>cardHTML(esc(s.n), s.c+' · '+esc(s.p), [['Tipo',s.what],['Cuándo',esc(s.when)],['Dirección',esc(s.a)]], s.m, s.n)).join('')}</div>${D.foodsPost.map(p=>`<div class="note" style="margin-top:8px">${p}</div>`).join('')}</section>`;
+  return h;
+}
+function renderInfo(){
+  let h = `<div class="dayhead"><div class="meta">Antes y durante el viaje</div><h2>Info y claves</h2></div>`;
+  h += `<section class="sect"><h2>Lo que cambia el plan</h2><ul class="keys">${D.keys.map(k=>`<li>${k}</li>`).join('')}</ul></section>`;
+  h += `<section class="sect"><h2>Lista de comprobación</h2><ul class="checks">${D.checks.map((c,i)=>`<li><label for="c-${i}"><input type="checkbox" id="c-${i}" data-check="${i}" ${(i in checks?checks[i]:c.pre)?'checked':''}><span>${c.t}</span></label></li>`).join('')}</ul></section>`;
+  h += `<section class="sect"><h2>Presupuesto por persona</h2>${D.budgetPre.map(p=>`<p>${p}</p>`).join('')}<div class="tablewrap"><table><thead><tr><th>Concepto</th><th>€</th><th>Notas</th></tr></thead><tbody>${D.budget.map(b=>`<tr><td>${b.n}</td><td class="num">${b.v}</td><td>${b.notes}</td></tr>`).join('')}</tbody></table></div>${D.budgetPost.map(p=>`<p>${p}</p>`).join('')}</section>`;
+  h += `<section class="sect"><h2>Enlaces</h2><ul class="keys">${D.links.map(l=>l.startsWith('NOTE:')?`</ul><p>${l.slice(5)}</p><ul class="keys">`:`<li>${l}</li>`).join('')}</ul></section>`;
+  h += `<section class="sect"><h2>Imprescindibles</h2>${D.must.map(m=>`<h3 style="font-size:17px;margin:12px 0 6px">${esc(m.h)}</h3><ul class="keys">${m.items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</section>`;
+  return h;
+}
+
+function renderSearch(q){
+  const n = q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const norm = s => strip(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const res=[];
+  D.days.forEach(d=>d.stops.forEach((s,i)=>{ if(norm(s.q+' '+s.d+' '+s.w+' '+(s.a||'')).includes(n)) res.push({href:'#'+d.id, open:d.id+'-'+i, t:`${d.short} · ${s.t}`, n:strip(s.q)}); }));
+  D.shops.forEach(s=>{ if(norm(s.np+' '+s.what+' '+s.a).includes(n)) res.push({href:'#tiendas',t:'Tienda · '+s.c,n:s.np}); });
+  D.cafes.concat(D.foods).forEach(s=>{ if(norm(s.n+' '+s.what+' '+s.a).includes(n)) res.push({href:'#comer',t:'Comer · '+s.c,n:s.n}); });
+  return `<div class="dayhead"><div class="meta">Búsqueda</div><h2>${res.length} resultado${res.length===1?'':'s'} para «${esc(q)}»</h2></div>
+    <ul class="res">${res.map(r=>`<li><a href="${r.href}" ${r.open?`data-open="${r.open}"`:''}><small>${esc(r.t)}</small><br>${esc(r.n)}</a></li>`).join('') || '<li class="empty">Nada encontrado. Probad con otra palabra.</li>'}</ul>`;
+}
+
+let current = null;
+function route(){
+  let id = (location.hash||'').slice(1);
+  if(!TABS.some(t=>t.id===id)) id = todayDay ? todayDay.id : 'jue';
+  current = id;
+  renderTabs(id);
+  const v = document.getElementById('view');
+  const day = D.days.find(d=>d.id===id);
+  v.innerHTML = day ? renderDay(day) : id==='tiendas' ? renderShops() : id==='comer' ? renderFood() : renderInfo();
+  if(day && todayDay && todayDay.id===day.id){
+    const el = document.querySelector('.stop.now') || document.querySelector('.stop.next');
+    if(el) setTimeout(()=>el.scrollIntoView({block:'center'}),50);
+  }
+}
+
+document.addEventListener('click', e=>{
+  const t = e.target.closest('.ttl');
+  if(t){ const li=t.closest('.stop'); const open=!li.classList.contains('open'); li.classList.toggle('open',open); t.setAttribute('aria-expanded',open); return; }
+  const f = e.target.closest('[data-filter]');
+  if(f){ filter=f.dataset.filter; route(); return; }
+  const c = e.target.closest('[data-city]');
+  if(c){ cityF=c.dataset.city; route(); return; }
+  const cp = e.target.closest('[data-copy]');
+  if(cp){
+    const txt = cp.dataset.copy, old = cp.textContent;
+    const ok = ()=>{cp.textContent='Copiada'; setTimeout(()=>cp.textContent=old,1500);};
+    try{ navigator.clipboard.writeText(txt).then(ok,()=>{cp.textContent='No se pudo copiar';}); }catch(err){ cp.textContent='No se pudo copiar'; }
+    return;
+  }
+  const o = e.target.closest('[data-open]');
+  if(o){
+    const id=o.dataset.open; document.getElementById('q').value=''; filter='all'; if(location.hash===o.getAttribute('href')) route();
+    setTimeout(()=>{const li=document.getElementById('s-'+id); if(li){li.classList.add('open'); li.querySelector('.ttl').setAttribute('aria-expanded','true'); li.scrollIntoView({block:'center'});}},30);
+  }
+});
+document.addEventListener('change', e=>{
+  const d = e.target.closest('[data-done]');
+  if(d){ if(d.checked) done[d.dataset.done]=true; else delete done[d.dataset.done]; store.set('done',done); d.closest('.stop').classList.toggle('isdone',d.checked); }
+  const c = e.target.closest('[data-check]');
+  if(c){ checks[c.dataset.check]=c.checked; store.set('checks',checks); }
+});
+document.getElementById('q').addEventListener('input', e=>{
+  const q=e.target.value.trim();
+  if(q.length<2){ route(); return; }
+  document.getElementById('view').innerHTML = renderSearch(q);
+});
+window.addEventListener('hashchange', ()=>{ if(document.getElementById('q').value.trim().length<2) route(); else { document.getElementById('q').value=''; route(); } });
+status(); route();
+// App instalable: guarda la página para usarla sin conexión y pide al navegador que no borre las marcas
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').then(()=>{
+      const el=document.getElementById('offline'); if(el) el.textContent='Disponible sin conexión.';
+    }).catch(()=>{});
+  });
+}
+try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+})();
+</script>
+</body>
+</html>
